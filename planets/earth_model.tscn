@@ -7,6 +7,6 @@ albedo_color = Color(0, 0.5294118, 1, 1)
 
 [node name="EARTH" unique_id=929423932 instance=ExtResource("1_pmayk")]
 
-[node name="Sphere" parent="." index="0" unique_id=978982194]
+[node name="Sphere" parent="." index="0" unique_id=232101730]
 transform = Transform3D(5.349866, 0, 0, 0, 5.349866, 0, 0, 0, 5.349866, 0, 0, 0)
 surface_material_override/0 = SubResource("StandardMaterial3D_8gqv1")

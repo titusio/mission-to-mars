@@ -15,5 +15,8 @@ linux.release.x86_64 = "./bin/linux/libLine3D.so"
 macos.debug = "./bin/macos/libLine3D.dylib"
 macos.release = "./bin/macos/libLine3D.dylib"
 
+web.debug.wasm32 = "./bin/web/libLine3d_debug.wasm"
+web.release.wasm32 = "./bin/web/libLine3d.wasm"
+
 [icons]
 Line3D = "res://addons/line3d/icons/Line3D.svg"
