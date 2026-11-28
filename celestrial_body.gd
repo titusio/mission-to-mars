@@ -8,6 +8,8 @@ var current_velocity: Vector3 = Vector3.ZERO
 @export var initial_velocity: Vector3
 @export var line: Line3D
 
+@export var path: Path3D
+
 func _ready() -> void:
 	current_velocity = initial_velocity
 
@@ -46,3 +48,6 @@ func draw_path(positions: PackedVector3Array) -> void:
 		curve.add_point(positions.get(i))
 
 	line.curve = curve
+
+	if path != null:
+		path.curve = curve
