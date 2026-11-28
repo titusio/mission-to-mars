@@ -11,6 +11,13 @@ height = 0.8284912
 
 [sub_resource type="PlaceholderMesh" id="PlaceholderMesh_gxqvl"]
 
+[sub_resource type="Curve" id="Curve_vaqdw"]
+_data = [Vector2(0, 1), 0.0, 2.603333, 0, 0, Vector2(0.96837944, 0.173913), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_c7012"]
+colors = PackedColorArray(0.8775363, 0.33973137, 0, 1, 1, 0.07999998, 0.07999998, 1)
+
 [node name="Rocket" type="RigidBody3D" unique_id=1478296101 node_paths=PackedStringArray("line")]
 mass = 10.0
 gravity_scale = 0.0
@@ -31,6 +38,17 @@ width = 1.0
 segments = 100
 resolution = 128
 top_level = true
+visible = false
 mesh = SubResource("PlaceholderMesh_gxqvl")
+
+[node name="Trail3D" type="Trail3D" parent="." unique_id=147407284]
+custom_aabb = AABB(-0.521, -0.521, -0.521, 1.042, 1.042, 1.042)
+lifetime = 1.302
+width = 0.521
+width_curve = SubResource("Curve_vaqdw")
+color = Color(0.6641444, 0.41176555, 0.906901, 1)
+color_gradient = SubResource("Gradient_c7012")
+tiling_mode = 0
+min_section_length = 0.4
 
 [editable path="Model"]
