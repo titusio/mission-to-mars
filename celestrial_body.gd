@@ -6,7 +6,6 @@ var universe: Universe
 var current_velocity: Vector3 = Vector3.ZERO
 
 @export var initial_velocity: Vector3
-@export var line: Line3D
 
 @export var path: Path3D
 
@@ -33,21 +32,10 @@ func update_position(delta: float):
 	global_position += current_velocity * delta
 
 func draw_path(positions: PackedVector3Array) -> void:
-	if line == null:
-		return
-
-# 	if line.curve == null:
-# 		push_warning("Curve of line is null")
-# 		return
-#
-# 	line.curve.clear_points()
 	var curve: Curve3D = Curve3D.new()
-
-
+	
 	for i in range(positions.size()):
 		curve.add_point(positions.get(i))
-
-	line.curve = curve
 
 	if path != null:
 		path.curve = curve

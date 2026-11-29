@@ -40,10 +40,28 @@ transform = Transform3D(-0.94177574, 0.22235157, -0.25222653, 0, 0.7501347, 0.66
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2092101680]
 environment = SubResource("Environment_ithks")
 
-[node name="Rocket" parent="." unique_id=1478296101 node_paths=PackedStringArray("orbiting", "path") instance=ExtResource("4_m7jmp")]
+[node name="Rocket" parent="." unique_id=1478296101 node_paths=PackedStringArray("orbiting") instance=ExtResource("4_m7jmp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+path = Object(Path3D,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"transform": Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),
+"rotation_edit_mode": 0,
+"rotation_order": 2,
+"top_level": false,
+"visible": true,
+"visibility_parent": NodePath(""),
+"curve": null,
+"debug_custom_color": Color(0, 0, 0, 1),
+"script": null
+)
 orbiting = NodePath("../Earth")
-path = NodePath("../EarthOrbit")
 
 [node name="Control" type="Control" parent="." unique_id=2022005640]
 layout_mode = 3
