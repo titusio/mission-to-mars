@@ -12,6 +12,8 @@ func _ready() -> void:
 		# as well. deferred prevents a race condition
 		orbit.call_deferred()
 	
+	# Godot 4 does not call the base method atomatically
+	# anymore.
 	super._ready()
 
 func orbit() -> void:
