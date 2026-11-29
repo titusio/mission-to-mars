@@ -17,6 +17,8 @@ sky_material = SubResource("PanoramaSkyMaterial_r2dq8")
 background_mode = 2
 sky = SubResource("Sky_ecwsp")
 
+[sub_resource type="Curve3D" id="Curve3D_vaqdw"]
+
 [sub_resource type="Curve" id="Curve_y2354"]
 _data = [Vector2(0, 0.1489361), 0.0, 6.53125, 0, 0, Vector2(0.008928571, 0.76170206), 3.3822925, 3.3822925, 0, 0, Vector2(0.3642857, 0.9148935), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 4
@@ -40,28 +42,10 @@ transform = Transform3D(-0.94177574, 0.22235157, -0.25222653, 0, 0.7501347, 0.66
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2092101680]
 environment = SubResource("Environment_ithks")
 
-[node name="Rocket" parent="." unique_id=1478296101 node_paths=PackedStringArray("orbiting") instance=ExtResource("4_m7jmp")]
+[node name="Rocket" parent="." unique_id=1478296101 node_paths=PackedStringArray("orbiting", "path") instance=ExtResource("4_m7jmp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
-path = Object(Path3D,
-"unique_name_in_owner": false,
-"process_mode": 0,
-"process_priority": 0,
-"process_physics_priority": 0,
-"process_thread_group": 0,
-"physics_interpolation_mode": 0,
-"auto_translate_mode": 0,
-"editor_description": "",
-"transform": Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),
-"rotation_edit_mode": 0,
-"rotation_order": 2,
-"top_level": false,
-"visible": true,
-"visibility_parent": NodePath(""),
-"curve": null,
-"debug_custom_color": Color(0, 0, 0, 1),
-"script": null
-)
 orbiting = NodePath("../Earth")
+path = NodePath("../EarthOrbit")
 
 [node name="Control" type="Control" parent="." unique_id=2022005640]
 layout_mode = 3
@@ -104,6 +88,7 @@ layout_mode = 2
 text = "Simulation Enabled"
 
 [node name="EarthOrbit" type="Path3D" parent="." unique_id=1306015933]
+curve = SubResource("Curve3D_vaqdw")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="EarthOrbit" unique_id=1549823388]
 script = ExtResource("6_y2354")

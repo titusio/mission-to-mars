@@ -3,6 +3,7 @@ extends Node3D
 
 @export var gravitational_constant: float = 1.0
 @export var enabled: bool = true
+@export var simulation_time_step: float = 0.001
 
 var _celestrialBodies: Array[CelestrialBody] = []
 
@@ -27,8 +28,6 @@ func _physics_process(delta: float) -> void:
 
 
 func simulate(steps: int = 80000) -> void:
-	var delta: float = 0.001
-
 	var simulation_start = Time.get_ticks_msec()
 	var velocities: Dictionary[CelestrialBody, Vector3] = {}
 	var positions: Dictionary[CelestrialBody, PackedVector3Array] = {}
@@ -41,8 +40,8 @@ func simulate(steps: int = 80000) -> void:
 	# simulate
 	for i in range(steps):
 		for b: CelestrialBody in _celestrialBodies:
-			b.update_velocity(_celestrialBodies, delta)
-			b.update_position(delta)
+			b.update_velocity(_celestrialBodies, simulation_time_step)
+			b.update_position(simulation_time_step)
 			positions[b].append(b.global_position)
 
 	var simulation_end = Time.get_ticks_msec()
@@ -58,6 +57,9 @@ func simulate(steps: int = 80000) -> void:
 	var draw_end = Time.get_ticks_msec()
 	print("drawing took ", draw_end- draw_start, " milliseconds")
 
+func simulate_duration(duration: float) -> void:
+	var steps: float = duration / simulation_time_step
+	simulate(ceili(steps))
 
 func set_simulation(new_state: bool) -> void:
 	enabled = new_state
