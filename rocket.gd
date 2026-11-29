@@ -5,6 +5,15 @@ class_name Rocket
 
 @onready var model: Node3D = $Model
 
+func _ready() -> void:
+	if orbiting != null:
+		# calling deferred because on ready the universe
+		# variable on the base class is only set on ready
+		# as well. deferred prevents a race condition
+		orbit.call_deferred()
+	
+	super._ready()
+
 func orbit() -> void:
 	if orbiting != null: create_orbit(orbiting)
 
@@ -17,8 +26,8 @@ func create_orbit(relative_body: CelestrialBody, trigger_simulation: bool = true
 	var velocity: float = universe.gravitational_constant * relative_body.mass
 	velocity = sqrt(velocity / distance)
 
-	if is_zero_approx(current_velocity.length()):
-		push_warning("Cannot use a zero current velocity for orbit creation")
+	if current_velocity.is_zero_approx():
+		push_warning("Cannot use a velocity of zero. The speed will mulitply the direciton.")
 		return
 
 	current_velocity = current_velocity.normalized() * velocity

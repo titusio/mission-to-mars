@@ -43,7 +43,6 @@ environment = SubResource("Environment_ithks")
 [node name="Rocket" parent="." unique_id=1478296101 node_paths=PackedStringArray("orbiting", "path") instance=ExtResource("4_m7jmp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
 orbiting = NodePath("../Earth")
-initial_velocity = Vector3(100, 0, 0)
 path = NodePath("../EarthOrbit")
 
 [node name="Control" type="Control" parent="." unique_id=2022005640]
