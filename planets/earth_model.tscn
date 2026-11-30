@@ -1,12 +1,11 @@
 [gd_scene format=3 uid="uid://bfaexido8rush"]
 
-[ext_resource type="PackedScene" uid="uid://bcfkmglieqb4d" path="res://spaceassests2.0/EARTH.blend" id="1_pmayk"]
+[ext_resource type="PackedScene" uid="uid://cssxoy226e1sf" path="res://planets/earth.glb" id="1_pmayk"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8gqv1"]
-albedo_color = Color(0, 0.5294118, 1, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qobak"]
+albedo_color = Color(0.05882353, 0.5411765, 1, 1)
 
-[node name="EARTH" unique_id=929423932 instance=ExtResource("1_pmayk")]
+[node name="earth" unique_id=148453300 instance=ExtResource("1_pmayk")]
 
-[node name="Sphere" parent="." index="0" unique_id=232101730]
-transform = Transform3D(5.349866, 0, 0, 0, 5.349866, 0, 0, 0, 5.349866, 0, 0, 0)
-surface_material_override/0 = SubResource("StandardMaterial3D_8gqv1")
+[node name="Sphere" parent="." index="0" unique_id=656578837]
+surface_material_override/0 = SubResource("StandardMaterial3D_qobak")

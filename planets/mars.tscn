@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bnmpkj8ot57fn"]
 
 [ext_resource type="Script" uid="uid://n0pudsvtbcor" path="res://celestrial_body.gd" id="1_0d8qf"]
-[ext_resource type="PackedScene" uid="uid://bmk0kf5gmk8kg" path="res://planets/mars_model.tscn" id="2_1ksib"]
+[ext_resource type="PackedScene" uid="uid://cj6evq1rk380o" path="res://planets/mars.glb" id="2_1ksib"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ithks"]
 radius = 1.0445412
@@ -16,4 +16,4 @@ metadata/_custom_type_script = "uid://n0pudsvtbcor"
 shape = SubResource("SphereShape3D_ithks")
 debug_color = Color(0, 0.5950001, 0.7, 1)
 
-[node name="MARS" parent="." unique_id=465186775 instance=ExtResource("2_1ksib")]
+[node name="mars" parent="CollisionShape3D" unique_id=1121147992 instance=ExtResource("2_1ksib")]
