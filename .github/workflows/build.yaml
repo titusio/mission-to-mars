@@ -1,0 +1,22 @@
+name: Build Web Export
+on:
+  push:
+
+jobs:
+  build-website:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        name: Checkout
+
+      - uses: chickensoft-games/setup-godot@v2
+        name: Setup Godot
+        with:
+          version: 4.8.0-rc1
+          use-dotnet: false
+          include-templates: true
+      - name: test
+        run: |
+          echo "Hello world"
+          $GODOT --version
