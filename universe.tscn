@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dplmi45yknfuv"]
+
+[ext_resource type="Script" uid="uid://d4cufnlk8ielh" path="res://universe.gd" id="1_ksisf"]
+[ext_resource type="Texture2D" uid="uid://cxnfbcq7fxovo" path="res://space_spheremaps/plain_starfield_1.png" id="2_onkyh"]
+[ext_resource type="PackedScene" uid="uid://dh0q05cue4ca1" path="res://planets/sun.tscn" id="3_ol24e"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ol24e"]
+panorama = ExtResource("2_onkyh")
+
+[sub_resource type="Sky" id="Sky_ecwsp"]
+sky_material = SubResource("PanoramaSkyMaterial_ol24e")
+
+[sub_resource type="Environment" id="Environment_tcg2k"]
+background_mode = 2
+sky = SubResource("Sky_ecwsp")
+
+[node name="Universe" type="Node3D" unique_id=847055889]
+script = ExtResource("1_ksisf")
+metadata/_custom_type_script = "uid://d4cufnlk8ielh"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=881552060]
+environment = SubResource("Environment_tcg2k")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=847571603]
+light_size = 100.0
+omni_range = 988.7746
+omni_attenuation = 0.0
+
+[node name="Sun" parent="." unique_id=2117535102 instance=ExtResource("3_ol24e")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2124400697]
+transform = Transform3D(-0.31898904, 0.6390501, -0.6999006, 0, 0.73848003, 0.67427534, 0.9477584, 0.21508645, -0.23556703, -155.79352, 149.81761, -26.731224)
