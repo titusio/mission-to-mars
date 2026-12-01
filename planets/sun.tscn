@@ -7,7 +7,7 @@
 radius = 20.116947
 
 [node name="Sun" type="RigidBody3D" unique_id=2117535102]
-mass = 10000.0
+mass = 2000000.0
 gravity_scale = 0.0
 script = ExtResource("1_0wui8")
 metadata/_custom_type_script = "uid://n0pudsvtbcor"
@@ -17,4 +17,4 @@ shape = SubResource("SphereShape3D_ithks")
 debug_color = Color(0, 0.5950001, 0.7, 1)
 
 [node name="sun" parent="." unique_id=1729768302 instance=ExtResource("2_0wui8")]
-transform = Transform3D(10.67, 0, 0, 0, 10.67, 0, 0, 0, 10.67, 0, 0, 0)
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)

@@ -97,7 +97,7 @@ speed = 100.0
 [node name="Node3D" type="Node3D" parent="EarthOrbit/PathFollow3D" unique_id=600781241]
 
 [node name="Trail3D" type="Trail3D" parent="EarthOrbit/PathFollow3D/Node3D" unique_id=1220547847]
-custom_aabb = AABB(-2.431, -2.431, -2.431, 4.862, 4.862, 4.862)
+custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
 lifetime = 2.742
 width = 2.0
 width_curve = SubResource("Curve_y2354")

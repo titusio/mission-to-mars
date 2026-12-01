@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://d4cufnlk8ielh" path="res://universe.gd" id="1_ksisf"]
 [ext_resource type="Texture2D" uid="uid://cxnfbcq7fxovo" path="res://space_spheremaps/plain_starfield_1.png" id="2_onkyh"]
 [ext_resource type="PackedScene" uid="uid://dh0q05cue4ca1" path="res://planets/sun.tscn" id="3_ol24e"]
+[ext_resource type="PackedScene" uid="uid://bx6qh46nkwsf1" path="res://planets/earth.tscn" id="4_tcg2k"]
+[ext_resource type="PackedScene" uid="uid://bnmpkj8ot57fn" path="res://planets/mars.tscn" id="5_e2blk"]
+[ext_resource type="PackedScene" uid="uid://b6cv0n26th24n" path="res://rocket/rocket.tscn" id="6_d0y5q"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ol24e"]
 panorama = ExtResource("2_onkyh")
@@ -30,3 +33,13 @@ omni_attenuation = 0.0
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=2124400697]
 transform = Transform3D(-0.31898904, 0.6390501, -0.6999006, 0, 0.73848003, 0.67427534, 0.9477584, 0.21508645, -0.23556703, -155.79352, 149.81761, -26.731224)
+
+[node name="Earth" parent="." unique_id=266769981 instance=ExtResource("4_tcg2k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 0, 0)
+
+[node name="Mars" parent="." unique_id=1891185749 instance=ExtResource("5_e2blk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -228, 0, 0)
+
+[node name="Rocket" parent="." unique_id=1478296101 node_paths=PackedStringArray("orbiting") instance=ExtResource("6_d0y5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168.90862, 0, 0)
+orbiting = NodePath("../Earth")
