@@ -10,13 +10,16 @@ signal on_changed(value: Vector3)
 
 var _value: Vector3 = Vector3.ZERO
 
+
 func _ready() -> void:
 	set_value(inital_value)
+
 
 func set_value(value: Vector3) -> void:
 	x_input.text = str(value.x)
 	y_input.text = str(value.y)
 	z_input.text = str(value.z)
+
 
 func x_changed(text: String) -> void:
 	if !text.is_valid_float():
@@ -25,6 +28,7 @@ func x_changed(text: String) -> void:
 	_value.x = text.to_float()
 	on_changed.emit(_value)
 
+
 func y_changed(text: String) -> void:
 	if !text.is_valid_float():
 		return
@@ -32,12 +36,14 @@ func y_changed(text: String) -> void:
 	_value.y = text.to_float()
 	on_changed.emit(_value)
 
+
 func z_changed(text: String) -> void:
 	if !text.is_valid_float():
 		return
 
 	_value.z = text.to_float()
 	on_changed.emit(_value)
+
 
 func sumbit() -> void:
 	if x_input.text.is_valid_float():

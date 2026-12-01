@@ -5,6 +5,7 @@ class_name Rocket
 @export var orbitPath: Path3D
 @onready var model: Node3D = $Model
 
+
 func _ready() -> void:
 	if orbiting != null:
 		# calling deferred because on ready the universe
@@ -33,6 +34,7 @@ func orbit() -> void:
 	else:
 		push_error("Curve not set for vector")
 
+
 func create_orbit(relative_body: RigidBody3D) -> Vector3:
 	if relative_body == self:
 		push_error("Cannot create orbit around self")
@@ -48,6 +50,7 @@ func create_orbit(relative_body: RigidBody3D) -> Vector3:
 
 	return initial_velocity.normalized() * velocity
 
+
 func _process(_delta: float) -> void:
 	if current_velocity.length_squared() < 0.0001:
 		return
@@ -55,6 +58,7 @@ func _process(_delta: float) -> void:
 	var direction = current_velocity.normalized()
 	model.look_at(model.global_position + direction, Vector3.UP)
 	model.rotate_object_local(Vector3.LEFT, deg_to_rad(90))
+
 
 func get_orbit_duration() -> float:
 	var speed: float = current_velocity.length()
@@ -69,7 +73,11 @@ func get_orbit_duration() -> float:
 	return duration
 
 
-func simulate(velocity: Vector3, current_position: Vector3, steps: int = 80000) -> PackedVector3Array:
+func simulate(
+	velocity: Vector3,
+	current_position: Vector3,
+	steps: int = 80000,
+) -> PackedVector3Array:
 	var positions: PackedVector3Array = []
 
 	var simulation_start = Time.get_ticks_msec()
@@ -89,6 +97,11 @@ func simulate(velocity: Vector3, current_position: Vector3, steps: int = 80000) 
 
 	return positions
 
-func simulate_duration(duration: float, velocity: Vector3, current_position: Vector3,) -> PackedVector3Array:
+
+func simulate_duration(
+	duration: float,
+	velocity: Vector3,
+	current_position: Vector3,
+) -> PackedVector3Array:
 	var stepsf: float = duration / universe.simulation_time_step
 	return simulate(velocity, current_position, ceili(stepsf))
