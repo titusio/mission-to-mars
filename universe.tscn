@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bx6qh46nkwsf1" path="res://planets/earth.tscn" id="4_tcg2k"]
 [ext_resource type="PackedScene" uid="uid://bnmpkj8ot57fn" path="res://planets/mars.tscn" id="5_e2blk"]
 [ext_resource type="PackedScene" uid="uid://b6cv0n26th24n" path="res://rocket/rocket.tscn" id="6_d0y5q"]
+[ext_resource type="Script" uid="uid://c6w48lv0g4ajy" path="res://rocket/path_follow.gd" id="7_wp8oq"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ol24e"]
 panorama = ExtResource("2_onkyh")
@@ -16,6 +17,16 @@ sky_material = SubResource("PanoramaSkyMaterial_ol24e")
 [sub_resource type="Environment" id="Environment_tcg2k"]
 background_mode = 2
 sky = SubResource("Sky_ecwsp")
+
+[sub_resource type="Curve3D" id="Curve3D_wp8oq"]
+
+[sub_resource type="Curve" id="Curve_u640v"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.001, 0.5), 2.5738142, 2.5738142, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_sraih"]
+offsets = PackedFloat32Array(0, 0.61610484, 1)
+colors = PackedColorArray(0.84, 0.33600003, 0, 1, 0.76783913, 0.3899397, 0.0068834675, 1, 1, 0, 0, 1)
 
 [node name="Universe" type="Node3D" unique_id=847055889]
 script = ExtResource("1_ksisf")
@@ -32,7 +43,7 @@ omni_attenuation = 0.0
 [node name="Sun" parent="." unique_id=2117535102 instance=ExtResource("3_ol24e")]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=2124400697]
-transform = Transform3D(-0.31898904, 0.6390501, -0.6999006, 0, 0.73848003, 0.67427534, 0.9477584, 0.21508645, -0.23556703, -155.79352, 149.81761, -26.731224)
+transform = Transform3D(0.9925462, -0.12186844, 9.409158e-05, 0, 0.00077207474, 0.99999964, -0.121868476, -0.9925459, 0.0007663199, 147.53555, 72.09443, 0.8923087)
 
 [node name="Earth" parent="." unique_id=266769981 instance=ExtResource("4_tcg2k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 0, 0)
@@ -40,6 +51,26 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 0, 0)
 [node name="Mars" parent="." unique_id=1891185749 instance=ExtResource("5_e2blk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -228, 0, 0)
 
-[node name="Rocket" parent="." unique_id=1478296101 node_paths=PackedStringArray("orbiting") instance=ExtResource("6_d0y5q")]
+[node name="Rocket" parent="." unique_id=1478296101 node_paths=PackedStringArray("orbiting", "orbitPath", "other_bodies") instance=ExtResource("6_d0y5q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168.90862, 0, 0)
 orbiting = NodePath("../Earth")
+orbitPath = NodePath("../EarthOrbit")
+other_bodies = [NodePath("../Earth")]
+initial_velocity = Vector3(0, 0, 1)
+
+[node name="EarthOrbit" type="Path3D" parent="." unique_id=460245341]
+curve = SubResource("Curve3D_wp8oq")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="EarthOrbit" unique_id=1793049671]
+script = ExtResource("7_wp8oq")
+speed = 100.0
+
+[node name="Node3D" type="Node3D" parent="EarthOrbit/PathFollow3D" unique_id=88736083]
+
+[node name="Trail3D" type="Trail3D" parent="EarthOrbit/PathFollow3D/Node3D" unique_id=2017070848]
+custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
+lifetime = 0.332
+width = 2.0
+width_curve = SubResource("Curve_u640v")
+color_gradient = SubResource("Gradient_sraih")
+tiling_mode = 0

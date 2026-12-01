@@ -1,8 +1,8 @@
 extends CelestrialBody
 class_name Rocket
 
-@export var orbiting: CelestrialBody
-
+@export var orbiting: RigidBody3D
+@export var orbitPath: Path3D
 @onready var model: Node3D = $Model
 
 func _ready() -> void:
@@ -11,38 +11,42 @@ func _ready() -> void:
 		# variable on the base class is only set on ready
 		# as well. deferred prevents a race condition
 		orbit.call_deferred()
-	
-	# Godot 4 does not call the base method atomatically
-	# anymore.
-	super._ready()
+
 
 func orbit() -> void:
-	if orbiting != null:
-		# don't trigger a simulation just yet
-		# we'll calulate the necessary steps and then create the
-		# orbit projection
-		create_orbit(orbiting, false)
-		# create_orbit(orbiting)
+	if orbiting == null:
+		push_error("need a body to orbit arround")
+		return
+
+	var orbit_velocity: Vector3 = create_orbit(orbiting)
+	current_velocity = orbit_velocity
 
 	var orbit_time = get_orbit_duration()
-	universe.simulate_duration(orbit_time)
+	var points: PackedVector3Array = simulate_duration(orbit_time, orbit_velocity, global_position)
 
-func create_orbit(relative_body: CelestrialBody, trigger_simulation: bool = true) -> void:
+	var curve: Curve3D = Curve3D.new()
+
+	if orbitPath != null:
+		for p in points:
+			curve.add_point(p)
+		orbitPath.curve = curve
+	else:
+		push_error("Curve not set for vector")
+
+func create_orbit(relative_body: RigidBody3D) -> Vector3:
 	if relative_body == self:
 		push_error("Cannot create orbit around self")
-		return
+		return Vector3.ZERO
 
 	var distance: float = (relative_body.global_position - self.global_position).length()
 	var velocity: float = universe.gravitational_constant * relative_body.mass
 	velocity = sqrt(velocity / distance)
 
-	if current_velocity.is_zero_approx():
+	if initial_velocity.is_zero_approx():
 		push_warning("Cannot use a velocity of zero. The speed will mulitply the direciton.")
-		return
+		return Vector3.ZERO
 
-	current_velocity = current_velocity.normalized() * velocity
-
-	if trigger_simulation: universe.simulate()
+	return initial_velocity.normalized() * velocity
 
 func _process(_delta: float) -> void:
 	if current_velocity.length_squared() < 0.0001:
@@ -63,3 +67,28 @@ func get_orbit_duration() -> float:
 	var circumference: float = 2.0 * PI * radius
 	var duration = circumference / speed
 	return duration
+
+
+func simulate(velocity: Vector3, current_position: Vector3, steps: int = 80000) -> PackedVector3Array:
+	var positions: PackedVector3Array = []
+
+	var simulation_start = Time.get_ticks_msec()
+
+	var pos: Vector3 = current_position
+
+	print("start simulation")
+
+	# simulate
+	for i in range(steps):
+		velocity = update_velocity(universe.simulation_time_step, velocity, pos)
+		pos = pos + velocity * universe.simulation_time_step
+		positions.append(pos)
+
+	var simulation_end = Time.get_ticks_msec()
+	print("simulation took ", simulation_end - simulation_start, " milliseconds")
+
+	return positions
+
+func simulate_duration(duration: float, velocity: Vector3, current_position: Vector3,) -> PackedVector3Array:
+	var stepsf: float = duration / universe.simulation_time_step
+	return simulate(velocity, current_position, ceili(stepsf))
