@@ -6,7 +6,8 @@ var universe: Universe
 var current_velocity: Vector3 = Vector3.ZERO
 
 @export var initial_velocity: Vector3
-
+## If true, the body moves according to the velocity calculated.
+@export var update_pos: bool = true
 @export var path: Path3D
 
 func _ready() -> void:
@@ -29,7 +30,8 @@ func update_velocity(other_planets: Array[CelestrialBody], timeStep: float) -> v
 
 
 func update_position(delta: float):
-	global_position += current_velocity * delta
+	if update_pos:
+		global_position += current_velocity * delta
 
 func draw_path(positions: PackedVector3Array) -> void:
 	var curve: Curve3D = Curve3D.new()

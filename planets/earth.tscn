@@ -10,6 +10,7 @@ radius = 5.534949
 mass = 5970.0
 gravity_scale = 0.0
 script = ExtResource("1_ajxml")
+update_pos = false
 metadata/_custom_type_script = "uid://n0pudsvtbcor"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=651322125]
