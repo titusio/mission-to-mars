@@ -12,7 +12,7 @@ var current_velocity: Vector3 = Vector3.ZERO
 
 
 func _physics_process(delta: float) -> void:
-	current_velocity = update_velocity(delta, current_velocity, self.global_position)
+	current_velocity = update_velocity(delta, current_velocity, self.global_position, other_bodies)
 	update_position(delta)
 
 
@@ -20,18 +20,20 @@ func set_velocity(velocity: Vector3) -> void:
 	current_velocity = velocity
 
 
-func update_velocity(timeStep: float, c_velocity: Vector3, g_position: Vector3) -> Vector3:
-	for other_planet in other_bodies:
-		if other_planet == self:
+func update_velocity(
+	timeStep: float,
+	c_velocity: Vector3,
+	g_position: Vector3,
+	bodies: Array[RigidBody3D],
+) -> Vector3:
+	for b in bodies:
+		if b == self:
 			continue
 
-		var sqr_dst: float = (other_planet.global_position - g_position).length_squared()
-		var force_dir: Vector3 = (other_planet.global_position - g_position).normalized()
-		var force: Vector3 = (
-			force_dir * universe.gravitational_constant * self.mass * other_planet.mass
-		) / sqr_dst
+		var sqr_dst: float = (b.global_position - g_position).length_squared()
+		var force_dir: Vector3 = (b.global_position - g_position).normalized()
+		var force: Vector3 = (force_dir * universe.gravitational_constant * self.mass * b.mass) / sqr_dst
 		var acceleration: Vector3 = force / mass
-
 
 		c_velocity += acceleration * timeStep
 

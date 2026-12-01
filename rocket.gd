@@ -23,7 +23,13 @@ func orbit() -> void:
 	current_velocity = orbit_velocity
 
 	var orbit_time = get_orbit_duration()
-	var points: PackedVector3Array = simulate_duration(orbit_time, orbit_velocity, global_position)
+
+	var points: PackedVector3Array = simulate(
+		orbit_velocity,
+		global_position,
+		other_bodies,
+		get_simulation_steps(orbit_time),
+	)
 
 	var curve: Curve3D = Curve3D.new()
 
@@ -76,6 +82,7 @@ func get_orbit_duration() -> float:
 func simulate(
 	velocity: Vector3,
 	current_position: Vector3,
+	bodies: Array[RigidBody3D],
 	steps: int = 80000,
 ) -> PackedVector3Array:
 	var positions: PackedVector3Array = []
@@ -88,7 +95,7 @@ func simulate(
 
 	# simulate
 	for i in range(steps):
-		velocity = update_velocity(universe.simulation_time_step, velocity, pos)
+		velocity = update_velocity(universe.simulation_time_step, velocity, pos, bodies)
 		pos = pos + velocity * universe.simulation_time_step
 		positions.append(pos)
 
@@ -98,10 +105,5 @@ func simulate(
 	return positions
 
 
-func simulate_duration(
-	duration: float,
-	velocity: Vector3,
-	current_position: Vector3,
-) -> PackedVector3Array:
-	var stepsf: float = duration / universe.simulation_time_step
-	return simulate(velocity, current_position, ceili(stepsf))
+func get_simulation_steps(duration: float) -> int:
+	return ceili(duration / universe.simulation_time_step)
