@@ -6,7 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://bx6qh46nkwsf1" path="res://planets/earth.tscn" id="4_tcg2k"]
 [ext_resource type="PackedScene" uid="uid://bnmpkj8ot57fn" path="res://planets/mars.tscn" id="5_e2blk"]
 [ext_resource type="PackedScene" uid="uid://b6cv0n26th24n" path="res://rocket/rocket.tscn" id="6_d0y5q"]
-[ext_resource type="Script" uid="uid://c6w48lv0g4ajy" path="res://rocket/path_follow.gd" id="7_wp8oq"]
+[ext_resource type="Script" uid="uid://d1b5cfoqo37b7" path="res://orbit_simulation.gd" id="8_ncg7h"]
+[ext_resource type="PackedScene" uid="uid://bu3cpjl5ic03a" path="res://orbit.tscn" id="9_u640v"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ol24e"]
 panorama = ExtResource("2_onkyh")
@@ -19,6 +20,14 @@ background_mode = 2
 sky = SubResource("Sky_ecwsp")
 
 [sub_resource type="Curve3D" id="Curve3D_wp8oq"]
+
+[sub_resource type="GDScript" id="GDScript_ncg7h"]
+script/source = "extends PathFollow3D
+
+@export var speed: float = 1.0
+
+
+"
 
 [sub_resource type="Curve" id="Curve_u640v"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.001, 0.5), 2.5738142, 2.5738142, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -43,7 +52,7 @@ omni_attenuation = 0.0
 [node name="Sun" parent="." unique_id=2117535102 instance=ExtResource("3_ol24e")]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=2124400697]
-transform = Transform3D(0.9925462, -0.12186844, 9.409158e-05, 0, 0.00077207474, 0.99999964, -0.121868476, -0.9925459, 0.0007663199, 147.53555, 72.09443, 0.8923087)
+transform = Transform3D(0.9945212, 0.092259265, -0.049149305, 0, 0.4701738, 0.8825738, 0.10453433, -0.8777384, 0.46759784, -31.604021, 253.49838, 142.4448)
 
 [node name="Earth" parent="." unique_id=266769981 instance=ExtResource("4_tcg2k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 0, 0)
@@ -59,10 +68,11 @@ other_bodies = [NodePath("../Earth")]
 initial_velocity = Vector3(0, 0, 1)
 
 [node name="EarthOrbit" type="Path3D" parent="." unique_id=460245341]
+visible = false
 curve = SubResource("Curve3D_wp8oq")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="EarthOrbit" unique_id=1793049671]
-script = ExtResource("7_wp8oq")
+script = SubResource("GDScript_ncg7h")
 speed = 100.0
 
 [node name="Node3D" type="Node3D" parent="EarthOrbit/PathFollow3D" unique_id=88736083]
@@ -74,3 +84,50 @@ width = 2.0
 width_curve = SubResource("Curve_u640v")
 color_gradient = SubResource("Gradient_sraih")
 tiling_mode = 0
+
+[node name="Control" type="Control" parent="." unique_id=2143981716]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=1587955498]
+custom_minimum_size = Vector2(200, 400)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -20.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer" unique_id=661104745]
+layout_mode = 2
+
+[node name="Heading" type="Label" parent="Control/MarginContainer/VBoxContainer" unique_id=1640673002]
+layout_mode = 2
+text = "Control Rocket Velocity"
+
+[node name="HSlider" type="HSlider" parent="Control/MarginContainer/VBoxContainer" unique_id=706572932]
+layout_mode = 2
+min_value = 20.0
+max_value = 30.0
+step = 0.1
+value = 20.0
+
+[node name="OrbitSimulation" type="Node3D" parent="." unique_id=1866041150 node_paths=PackedStringArray("simulation_bodies", "rocket", "orbit_template")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168.909, 0, 0)
+script = ExtResource("8_ncg7h")
+simulation_bodies = [NodePath("../Earth"), NodePath("../Sun")]
+rocket = NodePath("../Rocket")
+orbit_template = NodePath("OrbitTemplate")
+
+[node name="OrbitTemplate" parent="OrbitSimulation" unique_id=1735043076 instance=ExtResource("9_u640v")]
+
+[connection signal="value_changed" from="Control/MarginContainer/VBoxContainer/HSlider" to="OrbitSimulation" method="set_velocity"]
