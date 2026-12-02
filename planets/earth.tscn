@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bx6qh46nkwsf1"]
 
 [ext_resource type="PackedScene" uid="uid://bfaexido8rush" path="res://planets/earth_model.tscn" id="2_ajxml"]
+[ext_resource type="Script" uid="uid://b1x72krxksjv3" path="res://planet.gd" id="2_hq0fj"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ithks"]
 radius = 5.534949
@@ -14,3 +15,6 @@ shape = SubResource("SphereShape3D_ithks")
 debug_color = Color(0, 0.5950001, 0.7, 1)
 
 [node name="earth" parent="." unique_id=148453300 instance=ExtResource("2_ajxml")]
+script = ExtResource("2_hq0fj")
+spin = true
+spin_speed = 5.0
