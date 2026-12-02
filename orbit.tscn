@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bu3cpjl5ic03a"]
+
+[ext_resource type="Script" uid="uid://dx7lkns0v1r4f" path="res://orbit.gd" id="1_ihurt"]
+
+[sub_resource type="Curve" id="Curve_ncg7h"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.001, 0.5), 2.5738142, 2.5738142, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_u640v"]
+offsets = PackedFloat32Array(0, 0.61610484, 1)
+colors = PackedColorArray(0.84, 0.33600003, 0, 1, 0.76783913, 0.3899397, 0.0068834675, 1, 1, 0, 0, 1)
+
+[node name="OrbitTemplate" type="Path3D" unique_id=1735043076]
+script = ExtResource("1_ihurt")
+speed = 100.0
+
+[node name="PathFollow3D" type="PathFollow3D" parent="." unique_id=1765352070]
+loop = false
+
+[node name="Node3D" type="Node3D" parent="PathFollow3D" unique_id=884759090]
+
+[node name="Trail3D" type="Trail3D" parent="PathFollow3D/Node3D" unique_id=1778197699]
+custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
+lifetime = 5.0
+width = 2.0
+width_curve = SubResource("Curve_ncg7h")
+color_gradient = SubResource("Gradient_u640v")
+tiling_mode = 0
