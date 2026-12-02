@@ -42,10 +42,9 @@ transform = Transform3D(-0.94177574, 0.22235157, -0.25222653, 0, 0.7501347, 0.66
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2092101680]
 environment = SubResource("Environment_ithks")
 
-[node name="Rocket" parent="." unique_id=1478296101 node_paths=PackedStringArray("orbiting", "path") instance=ExtResource("4_m7jmp")]
+[node name="Rocket" parent="." unique_id=1478296101 node_paths=PackedStringArray("orbiting") instance=ExtResource("4_m7jmp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
 orbiting = NodePath("../Earth")
-path = NodePath("../EarthOrbit")
 
 [node name="Control" type="Control" parent="." unique_id=2022005640]
 layout_mode = 3
@@ -105,6 +104,4 @@ color_gradient = SubResource("Gradient_y2354")
 tiling_mode = 0
 
 [connection signal="on_changed" from="Control/MarginContainer/VBoxContainer/VectorInput" to="Rocket" method="set_velocity"]
-[connection signal="on_changed" from="Control/MarginContainer/VBoxContainer/VectorInput" to="." method="simulate" unbinds=1]
 [connection signal="pressed" from="Control/MarginContainer/VBoxContainer/Button" to="Rocket" method="orbit"]
-[connection signal="toggled" from="Control/MarginContainer/VBoxContainer/CheckButton" to="." method="set_simulation"]
