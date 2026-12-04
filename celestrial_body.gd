@@ -30,8 +30,8 @@ func update_velocity(
 		if b == self:
 			continue
 
-		var sqr_dst: float = (b.global_position - g_position).length_squared()
-		var force_dir: Vector3 = (b.global_position - g_position).normalized()
+		var sqr_dst: float = (universe.body_positions[b] - g_position).length_squared()
+		var force_dir: Vector3 = (universe.body_positions[b] - g_position).normalized()
 		var force: Vector3 = (force_dir * universe.gravitational_constant * self.mass * b.mass) / sqr_dst
 		var acceleration: Vector3 = force / mass
 

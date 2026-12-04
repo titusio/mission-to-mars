@@ -10,6 +10,11 @@ class_name Rocket
 
 @onready var model: Node3D = $Model
 
+## The position of the target we are trying to reach.
+## This value is there because we need to access the
+## targets position on a thread.
+var _target_position: Vector3
+
 
 class SimulationResult:
 	var points: PackedVector3Array
@@ -19,6 +24,7 @@ class SimulationResult:
 
 
 func _ready() -> void:
+	_target_position = target.global_position
 	if orbiting != null:
 		# calling deferred because on ready the universe
 		# variable on the base class is only set on ready
@@ -119,7 +125,7 @@ func simulate(
 			continue
 
 		# calculate if we would reach our target with on the current trajectory
-		var dist: float = (pos - target.global_position).length()
+		var dist: float = (pos - _target_position).length()
 		if dist <= target_distance:
 			print("we would reach mars on this way!")
 			target_reached = true

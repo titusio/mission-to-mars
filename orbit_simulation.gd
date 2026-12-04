@@ -6,22 +6,37 @@ signal mars_orbit_found(result: Rocket.SimulationResult)
 @export var rocket: Rocket
 @export var orbit_template: Orbit
 
+var _thread: Thread = Thread.new()
+
+func _exit_tree() -> void:
+	_thread.wait_to_finish()
 
 func set_velocity(velocity: float) -> void:
 	if rocket == null:
 		push_error("rocket not set!")
 		return
 
+	if _thread.is_started():
+		_thread.wait_to_finish()
+	_thread.start(_set_velocity_async.bind(global_position, velocity))
+
+
+func _set_velocity_async(starting_position: Vector3, velocity: float) -> void:
+	var curve: Curve3D = _get_curve(starting_position, velocity)
+	_setup_orbit.call_deferred(curve)
+
+
+func _setup_orbit(curve: Curve3D) -> void:
 	var clone: Orbit = orbit_template.duplicate()
-	clone.curve = _get_curve(velocity)
+	clone.curve = curve
 	clone.enabled = true
 	add_sibling(clone)
 
 
-func _get_curve(velocity: float) -> Curve3D:
+func _get_curve(starting_position: Vector3, velocity: float) -> Curve3D:
 	var result: Rocket.SimulationResult = rocket.simulate(
 		rocket.initial_velocity.normalized() * velocity,
-		self.global_position,
+		starting_position,
 		simulation_bodies,
 		100000,
 	)
@@ -32,6 +47,6 @@ func _get_curve(velocity: float) -> Curve3D:
 		curve.add_point(p)
 
 	if result.targetReached:
-		mars_orbit_found.emit(result)
+		mars_orbit_found.emit.call_deferred(result)
 
 	return curve
