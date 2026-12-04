@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://bx6qh46nkwsf1" path="res://planets/earth.tscn" id="4_tcg2k"]
 [ext_resource type="PackedScene" uid="uid://bnmpkj8ot57fn" path="res://planets/mars.tscn" id="5_e2blk"]
 [ext_resource type="PackedScene" uid="uid://b6cv0n26th24n" path="res://rocket/rocket.tscn" id="6_d0y5q"]
+[ext_resource type="Script" uid="uid://djqmdti7yh7u0" path="res://planets/end_scene.gd" id="6_r5888"]
+[ext_resource type="PackedScene" uid="uid://blua06rfs84ak" path="res://cutscene/cutscene.tscn" id="7_3ukee"]
 [ext_resource type="PackedScene" uid="uid://bhvuapa0r6aqx" path="res://ui/game_ui.tscn" id="7_u640v"]
 [ext_resource type="Script" uid="uid://d1b5cfoqo37b7" path="res://orbit_simulation.gd" id="8_ncg7h"]
 [ext_resource type="PackedScene" uid="uid://bu3cpjl5ic03a" path="res://orbit.tscn" id="9_u640v"]
@@ -16,12 +18,12 @@
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ol24e"]
 panorama = ExtResource("2_onkyh")
 
-[sub_resource type="Sky" id="Sky_ecwsp"]
+[sub_resource type="Sky" id="Sky_2cpxq"]
 sky_material = SubResource("PanoramaSkyMaterial_ol24e")
 
 [sub_resource type="Environment" id="Environment_tcg2k"]
 background_mode = 2
-sky = SubResource("Sky_ecwsp")
+sky = SubResource("Sky_2cpxq")
 
 [sub_resource type="Curve3D" id="Curve3D_wp8oq"]
 
@@ -58,8 +60,11 @@ omni_attenuation = 0.0
 [node name="Earth" parent="." unique_id=266769981 instance=ExtResource("4_tcg2k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 0, 0)
 
-[node name="Mars" parent="." unique_id=1891185749 instance=ExtResource("5_e2blk")]
+[node name="Mars" parent="." unique_id=1891185749 node_paths=PackedStringArray("rocket") instance=ExtResource("5_e2blk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -228, 0, 0)
+script = ExtResource("6_r5888")
+rocket = NodePath("../Rocket")
+end_scene = ExtResource("7_3ukee")
 
 [node name="Rocket" parent="." unique_id=1478296101 node_paths=PackedStringArray("orbiting", "orbitPath", "target", "other_bodies") instance=ExtResource("6_d0y5q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168.90862, 0, 0)
@@ -96,18 +101,20 @@ tiling_mode = 0
 
 [node name="Control" parent="." unique_id=1392649153 instance=ExtResource("7_u640v")]
 
+[node name="OrbitTemplate" parent="." unique_id=1735043076 instance=ExtResource("9_u640v")]
+
 [node name="OrbitSimulation" type="Node3D" parent="." unique_id=1866041150 node_paths=PackedStringArray("simulation_bodies", "rocket", "orbit_template")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168.909, 0, 0)
 script = ExtResource("8_ncg7h")
 simulation_bodies = [NodePath("../Mars"), NodePath("../Earth"), NodePath("../Sun")]
 rocket = NodePath("../Rocket")
-orbit_template = NodePath("OrbitTemplate")
+orbit_template = NodePath("../OrbitTemplate")
 
-[node name="OrbitTemplate" parent="OrbitSimulation" unique_id=1735043076 instance=ExtResource("9_u640v")]
-
-[node name="MarsLanding" type="Node3D" parent="." unique_id=1867098251 node_paths=PackedStringArray("rocket")]
+[node name="MarsLanding" type="Node3D" parent="." unique_id=1867098251 node_paths=PackedStringArray("rocket", "mars", "orbit_template")]
 script = ExtResource("11_asrgw")
 rocket = NodePath("../Rocket")
+mars = NodePath("../Mars")
+orbit_template = NodePath("../OrbitTemplate")
 
 [node name="MainCamera" type="Camera3D" parent="." unique_id=1459234290 node_paths=PackedStringArray("travel_camera", "mars_camera")]
 physics_interpolation_mode = 2
@@ -125,10 +132,14 @@ transform = Transform3D(0.77710104, -0.621111, 0.10166176, 0, 0.16152789, 0.9868
 physics_interpolation_mode = 2
 transform = Transform3D(0.7546633, -0.3640833, 0.5458266, 0, 0.8319102, 0.55491006, -0.6561123, -0.4187702, 0.62781215, -201.26851, 27.138021, 30.775766)
 
+[connection signal="land" from="Control" to="MarsLanding" method="land"]
+[connection signal="landing_speed_set" from="Control" to="MarsLanding" method="create_landing"]
 [connection signal="mars_launch" from="Control" to="MarsTravel" method="on_orbit_start"]
 [connection signal="start_velocity_part" from="Control" to="MainCamera" method="on_velocity_start"]
 [connection signal="velocity_set" from="Control" to="OrbitSimulation" method="set_velocity"]
 [connection signal="mars_orbit_found" from="OrbitSimulation" to="MarsTravel" method="on_orbit_detected"]
 [connection signal="mars_orbit_found" from="OrbitSimulation" to="MarsLanding" method="on_orbit_detected"]
 [connection signal="mars_orbit_found" from="OrbitSimulation" to="Control" method="orbit_created" unbinds=1]
+[connection signal="mars_area_reached" from="MarsLanding" to="Control" method="on_mars_reached"]
 [connection signal="mars_area_reached" from="MarsLanding" to="MainCamera" method="on_near_mars"]
+[connection signal="mars_landing_found" from="MarsLanding" to="Control" method="on_landing_velocity_found" unbinds=1]

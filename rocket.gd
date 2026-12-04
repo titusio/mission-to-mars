@@ -108,12 +108,16 @@ func simulate(
 	current_position: Vector3,
 	bodies: Array[RigidBody3D],
 	steps: int = 80000,
+	t_distance: float = -1,
 ) -> SimulationResult:
 	var positions: PackedVector3Array = []
 	var initial_velocioty: Vector3 = velocity
 
 	var pos: Vector3 = current_position
 	var target_reached: bool = false
+
+	var distance_check: float = target_distance if is_equal_approx(t_distance, -1) else t_distance
+	print("check distance ", distance_check)
 
 	# simulate
 	for i in range(steps):
@@ -126,8 +130,9 @@ func simulate(
 
 		# calculate if we would reach our target with on the current trajectory
 		var dist: float = (pos - _target_position).length()
-		if dist <= target_distance:
+		if dist <= distance_check:
 			print("we would reach mars on this way!")
+			print(dist)
 			target_reached = true
 			break
 

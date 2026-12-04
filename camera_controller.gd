@@ -5,13 +5,16 @@ extends Camera3D
 
 @export var transition_time: float = 2.0
 
+
 ## Called via signal when the demo enters
 ## the velocity phase
 func on_velocity_start() -> void:
 	tween(travel_camera)
 
+
 func on_near_mars() -> void:
 	tween(mars_camera)
+
 
 func tween(cam: Camera3D) -> void:
 	var t: Tween = get_tree().create_tween()

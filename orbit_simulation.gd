@@ -8,8 +8,10 @@ signal mars_orbit_found(result: Rocket.SimulationResult)
 
 var _thread: Thread = Thread.new()
 
+
 func _exit_tree() -> void:
 	_thread.wait_to_finish()
+
 
 func set_velocity(velocity: float) -> void:
 	if rocket == null:

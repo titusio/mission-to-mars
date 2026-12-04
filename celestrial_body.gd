@@ -12,8 +12,10 @@ var current_velocity: Vector3 = Vector3.ZERO
 
 var simulation_enabled: bool = true
 
+
 func _physics_process(delta: float) -> void:
-	if !simulation_enabled: return
+	if !simulation_enabled:
+		return
 
 	current_velocity = update_velocity(delta, current_velocity, self.global_position, other_bodies)
 	update_position(delta)
