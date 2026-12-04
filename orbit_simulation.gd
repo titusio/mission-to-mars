@@ -23,7 +23,7 @@ func _get_curve(velocity: float) -> Curve3D:
 		rocket.initial_velocity.normalized() * velocity,
 		self.global_position,
 		simulation_bodies,
-		400000,
+		100000,
 	)
 
 	var curve: Curve3D = Curve3D.new()

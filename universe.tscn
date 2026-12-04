@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bhvuapa0r6aqx" path="res://ui/game_ui.tscn" id="7_u640v"]
 [ext_resource type="Script" uid="uid://d1b5cfoqo37b7" path="res://orbit_simulation.gd" id="8_ncg7h"]
 [ext_resource type="PackedScene" uid="uid://bu3cpjl5ic03a" path="res://orbit.tscn" id="9_u640v"]
+[ext_resource type="Script" uid="uid://cuhoynp4ptvgb" path="res://mars_travel.gd" id="10_sraih"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ol24e"]
 panorama = ExtResource("2_onkyh")
@@ -66,9 +67,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168.90862, 0, 0)
 orbiting = NodePath("../Earth")
 orbitPath = NodePath("../EarthOrbit")
 target = NodePath("../Mars")
-target_distance = 40.0
+target_distance = 20.0
 other_bodies = [NodePath("../Earth")]
 initial_velocity = Vector3(0, 0, 1)
+
+[node name="MarsTravel" type="Node3D" parent="." unique_id=248038934 node_paths=PackedStringArray("bodies", "rocket")]
+script = ExtResource("10_sraih")
+bodies = [NodePath("../Earth"), NodePath("../Mars"), NodePath("../Sun")]
+rocket = NodePath("../Rocket")
+necessary_distance = 0.1
 
 [node name="EarthOrbit" type="Path3D" parent="." unique_id=460245341]
 visible = false
@@ -93,11 +100,13 @@ tiling_mode = 0
 [node name="OrbitSimulation" type="Node3D" parent="." unique_id=1866041150 node_paths=PackedStringArray("simulation_bodies", "rocket", "orbit_template")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168.909, 0, 0)
 script = ExtResource("8_ncg7h")
-simulation_bodies = [NodePath("../Earth"), NodePath("../Sun")]
+simulation_bodies = [NodePath("../Mars"), NodePath("../Earth"), NodePath("../Sun")]
 rocket = NodePath("../Rocket")
 orbit_template = NodePath("OrbitTemplate")
 
 [node name="OrbitTemplate" parent="OrbitSimulation" unique_id=1735043076 instance=ExtResource("9_u640v")]
 
+[connection signal="mars_launch" from="Control" to="MarsTravel" method="on_orbit_start"]
 [connection signal="velocity_set" from="Control" to="OrbitSimulation" method="set_velocity"]
+[connection signal="mars_orbit_found" from="OrbitSimulation" to="MarsTravel" method="on_orbit_detected"]
 [connection signal="mars_orbit_found" from="OrbitSimulation" to="Control" method="orbit_created" unbinds=1]
