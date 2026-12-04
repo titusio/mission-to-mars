@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://d1b5cfoqo37b7" path="res://orbit_simulation.gd" id="8_ncg7h"]
 [ext_resource type="PackedScene" uid="uid://bu3cpjl5ic03a" path="res://orbit.tscn" id="9_u640v"]
 [ext_resource type="Script" uid="uid://cuhoynp4ptvgb" path="res://mars_travel.gd" id="10_sraih"]
+[ext_resource type="Script" uid="uid://dxyxetaalrrk0" path="res://mars_landing.gd" id="11_asrgw"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ol24e"]
 panorama = ExtResource("2_onkyh")
@@ -106,7 +107,12 @@ orbit_template = NodePath("OrbitTemplate")
 
 [node name="OrbitTemplate" parent="OrbitSimulation" unique_id=1735043076 instance=ExtResource("9_u640v")]
 
+[node name="MarsLanding" type="Node3D" parent="." unique_id=1867098251 node_paths=PackedStringArray("rocket")]
+script = ExtResource("11_asrgw")
+rocket = NodePath("../Rocket")
+
 [connection signal="mars_launch" from="Control" to="MarsTravel" method="on_orbit_start"]
 [connection signal="velocity_set" from="Control" to="OrbitSimulation" method="set_velocity"]
 [connection signal="mars_orbit_found" from="OrbitSimulation" to="MarsTravel" method="on_orbit_detected"]
+[connection signal="mars_orbit_found" from="OrbitSimulation" to="MarsLanding" method="on_orbit_detected"]
 [connection signal="mars_orbit_found" from="OrbitSimulation" to="Control" method="orbit_created" unbinds=1]
