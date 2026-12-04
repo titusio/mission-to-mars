@@ -5,7 +5,7 @@
 [sub_resource type="LabelSettings" id="LabelSettings_sraih"]
 font_size = 24
 
-[node name="UI" type="Control" unique_id=1392649153 node_paths=PackedStringArray("trigger_velocity", "mars_launch_button", "velocity_slider", "velocity_nodes")]
+[node name="UI" type="Control" unique_id=1392649153 node_paths=PackedStringArray("look_at_mars", "trigger_velocity", "mars_launch_button", "velocity_slider", "velocity_nodes")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,10 +13,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_dcmab")
+look_at_mars = NodePath("MarginContainer/VBoxContainer/LookAtMars")
 trigger_velocity = NodePath("MarginContainer/VBoxContainer/VelocityButton")
 mars_launch_button = NodePath("MarginContainer/VBoxContainer/OrbitButton")
 velocity_slider = NodePath("MarginContainer/VBoxContainer/VelocitySlider")
-velocity_nodes = [NodePath("MarginContainer/VBoxContainer/HSeparator"), NodePath("MarginContainer/VBoxContainer/VelocitySlider"), NodePath("MarginContainer/VBoxContainer/VelocityButton")]
+velocity_nodes = [NodePath("MarginContainer/VBoxContainer/HSeparator"), NodePath("MarginContainer/VBoxContainer/VelocityHeading"), NodePath("MarginContainer/VBoxContainer/VelocityButton"), NodePath("MarginContainer/VBoxContainer/HSeparator"), NodePath("MarginContainer/VBoxContainer/VelocitySlider")]
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1583980757]
 custom_minimum_size = Vector2(200, 400)
@@ -39,6 +40,10 @@ layout_mode = 2
 layout_mode = 2
 text = "Mission To Mars"
 label_settings = SubResource("LabelSettings_sraih")
+
+[node name="LookAtMars" type="Button" parent="MarginContainer/VBoxContainer" unique_id=567164792]
+layout_mode = 2
+text = "Look at Mars"
 
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=823945967]
 layout_mode = 2

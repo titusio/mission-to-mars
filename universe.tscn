@@ -11,11 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://bu3cpjl5ic03a" path="res://orbit.tscn" id="9_u640v"]
 [ext_resource type="Script" uid="uid://cuhoynp4ptvgb" path="res://mars_travel.gd" id="10_sraih"]
 [ext_resource type="Script" uid="uid://dxyxetaalrrk0" path="res://mars_landing.gd" id="11_asrgw"]
-[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="12_3ukee"]
-[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="12_r5888"]
-[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="13_3ukee"]
-[ext_resource type="Script" uid="uid://urdefcs1piui" path="res://camera.gd" id="13_5q646"]
-[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="14_5q646"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ol24e"]
 panorama = ExtResource("2_onkyh")
@@ -44,13 +39,6 @@ point_count = 3
 [sub_resource type="Gradient" id="Gradient_sraih"]
 offsets = PackedFloat32Array(0, 0.61610484, 1)
 colors = PackedColorArray(0.84, 0.33600003, 0, 1, 0.76783913, 0.3899397, 0.0068834675, 1, 1, 0, 0, 1)
-
-[sub_resource type="Resource" id="Resource_3ukee"]
-script = ExtResource("13_3ukee")
-transition = 4
-
-[sub_resource type="Resource" id="Resource_5q646"]
-script = ExtResource("14_5q646")
 
 [node name="Universe" type="Node3D" unique_id=847055889]
 script = ExtResource("1_ksisf")
@@ -122,42 +110,9 @@ rocket = NodePath("../Rocket")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1459234290]
 physics_interpolation_mode = 2
-transform = Transform3D(0.70710653, 0.40824845, -0.57735044, 2.9802322e-08, 0.81649655, 0.5773503, 0.707107, -0.40824822, 0.57735, 111.14127, 38.85872, 38.858704)
-top_level = true
-
-[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=508205193]
-process_priority = 300
-process_physics_priority = 300
-script = ExtResource("12_3ukee")
-metadata/_custom_type_script = "uid://bd046eokvcnu2"
-
-[node name="PhantomCamera3D" type="Node3D" parent="." unique_id=312165998 node_paths=PackedStringArray("follow_target", "follow_targets", "look_at_target", "look_at_targets")]
-transform = Transform3D(0.7068863, 0.40807056, -0.57717454, 2.979304e-08, 0.8161408, 0.5771744, 0.70688677, -0.40807033, 0.5771741, 111.14127, 38.85872, 38.858704)
-script = ExtResource("12_r5888")
-follow_mode = 3
-follow_target = NodePath("../Mars")
-follow_targets = [NodePath("../Earth")]
-look_at_mode = 3
-look_at_target = NodePath("../Earth")
-look_at_targets = [NodePath("../Earth")]
-tween_resource = SubResource("Resource_3ukee")
-camera_3d_resource = SubResource("Resource_5q646")
-follow_offset = Vector3(-10, 10, 10)
-follow_distance = 50.0
-auto_follow_distance_max = 500.0
-spring_length = 50.0
-align_transform_with_view = Callable()
-align_position_with_view = Callable()
-align_rotation_with_view = Callable()
-metadata/_custom_type_script = "uid://csjccrhj5wnx7"
-
-[node name="CameraController" type="Node" parent="PhantomCamera3D" unique_id=2122382669 node_paths=PackedStringArray("bodies", "camera")]
-script = ExtResource("13_5q646")
-bodies = [NodePath("../../Mars"), NodePath("../../Sun")]
-camera = NodePath("..")
+transform = Transform3D(0.7071066, 0.40824845, -0.57735044, 2.9802326e-08, 0.81649655, 0.5773503, 0.70710707, -0.40824822, 0.57735, 111.14127, 38.85872, 38.858704)
 
 [connection signal="mars_launch" from="Control" to="MarsTravel" method="on_orbit_start"]
-[connection signal="start_velocity_part" from="Control" to="PhantomCamera3D/CameraController" method="look_at_mars"]
 [connection signal="velocity_set" from="Control" to="OrbitSimulation" method="set_velocity"]
 [connection signal="mars_orbit_found" from="OrbitSimulation" to="MarsTravel" method="on_orbit_detected"]
 [connection signal="mars_orbit_found" from="OrbitSimulation" to="MarsLanding" method="on_orbit_detected"]
