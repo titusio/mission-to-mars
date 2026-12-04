@@ -5,7 +5,7 @@
 [sub_resource type="LabelSettings" id="LabelSettings_sraih"]
 font_size = 24
 
-[node name="Control" type="Control" unique_id=1392649153 node_paths=PackedStringArray("mars_launch_button", "velocity_slider")]
+[node name="UI" type="Control" unique_id=1392649153 node_paths=PackedStringArray("mars_launch_button", "velocity_slider", "velocity_nodes")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,7 +14,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_dcmab")
 mars_launch_button = NodePath("MarginContainer/VBoxContainer/Button")
-velocity_slider = NodePath("MarginContainer/VBoxContainer/HSlider")
+velocity_slider = NodePath("MarginContainer/VBoxContainer/VelocitySlider")
+velocity_nodes = [NodePath("MarginContainer/VBoxContainer/HSeparator"), NodePath("MarginContainer/VBoxContainer/VelocitySlider")]
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1583980757]
 custom_minimum_size = Vector2(200, 400)
@@ -41,16 +42,16 @@ label_settings = SubResource("LabelSettings_sraih")
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=823945967]
 layout_mode = 2
 
-[node name="Heading" type="Label" parent="MarginContainer/VBoxContainer" unique_id=529010204]
+[node name="VelocityHeading" type="Label" parent="MarginContainer/VBoxContainer" unique_id=529010204]
 layout_mode = 2
 text = "Control Rocket Velocity"
 
-[node name="HSlider" type="HSlider" parent="MarginContainer/VBoxContainer" unique_id=1358630042]
+[node name="VelocitySlider" type="HSlider" parent="MarginContainer/VBoxContainer" unique_id=1358630042]
 layout_mode = 2
-min_value = 20.0
-max_value = 30.0
+min_value = 22.0
+max_value = 28.0
 step = 0.1
-value = 20.0
+value = 22.0
 
 [node name="Button" type="Button" parent="MarginContainer/VBoxContainer" unique_id=459104126]
 layout_mode = 2
