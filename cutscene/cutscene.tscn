@@ -1,0 +1,251 @@
+[gd_scene format=3 uid="uid://blua06rfs84ak"]
+
+[ext_resource type="PackedScene" uid="uid://cj6evq1rk380o" path="res://planets/mars.glb" id="1_dgkl1"]
+[ext_resource type="Script" uid="uid://b1x72krxksjv3" path="res://planet.gd" id="2_xp3h3"]
+[ext_resource type="PackedScene" uid="uid://bi2xmmy3i3ush" path="res://rocket/Rocket.gltf" id="3_xp3h3"]
+[ext_resource type="Texture2D" uid="uid://cxnfbcq7fxovo" path="res://space_spheremaps/plain_starfield_1.png" id="4_y1mu1"]
+
+[sub_resource type="Animation" id="Animation_xp3h3"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rocket:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rocket:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(21.230862, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Rocket:position:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Camera3D:position:x")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-2.5950441, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Camera3D:position:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(10.604471, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Camera3D:position:z")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-0.60924596, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Camera3D:rotation:x")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.13526283, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/7/type = "bezier"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Camera3D:rotation:y")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-1.7715083, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/8/type = "bezier"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Camera3D:rotation:z")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_y1mu1"]
+resource_name = "landing"
+length = 5.0
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rocket:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.8333334, 0, 0, 0),
+"times": PackedFloat32Array(0, 5)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rocket:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(21.230862, -0.25, 0, 1.6666666, -10.503858, 9.993807, -1.4333334, 0.90339375, 0, 0),
+"times": PackedFloat32Array(0, 3.0333333)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Rocket:position:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.8333334, 0, 0, 0),
+"times": PackedFloat32Array(0, 5)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Camera3D:position:x")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(-10.661085, 0, 0, 0.5558664, 1.3443402, -2.5950441, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 3.3351984)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Camera3D:position:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(22.214787, 0, 0, 1.1, -1.6318016, 10.604471, -2.168532, -0.12627506, 0.25, 0),
+"times": PackedFloat32Array(0, 3.3351984)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Camera3D:position:z")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(-1.1173259, 0, 0, 0.5558664, 0.08467999, -0.60924596, -1.0199282, -0.02466321, 0.25, 0),
+"times": PackedFloat32Array(0, 3.3351984)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Camera3D:rotation:x")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(-0.7112218, 0, 0, 0.5558664, 0.14108078, 0.13526283, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 3.3351984)
+}
+tracks/7/type = "bezier"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Camera3D:rotation:y")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(-1.6318824, 0, 0, 0.5558664, -0.023270985, -1.7715083, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 3.3351984)
+}
+tracks/8/type = "bezier"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Camera3D:rotation:z")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.5558664, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 3.3351984)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_chqc8"]
+_data = {
+&"RESET": SubResource("Animation_xp3h3"),
+&"landing": SubResource("Animation_y1mu1")
+}
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_chqc8"]
+panorama = ExtResource("4_y1mu1")
+
+[sub_resource type="Sky" id="Sky_ecwsp"]
+sky_material = SubResource("PanoramaSkyMaterial_chqc8")
+
+[sub_resource type="Environment" id="Environment_v82cg"]
+background_mode = 2
+sky = SubResource("Sky_ecwsp")
+
+[node name="Node3D" type="Node3D" unique_id=192821064]
+
+[node name="mars" parent="." unique_id=1306418312 instance=ExtResource("1_dgkl1")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+script = ExtResource("2_xp3h3")
+spin = true
+spin_speed = 6.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=802866752]
+transform = Transform3D(0.014155222, 0.7529728, -0.6578994, -0.016197052, 0.65805167, 0.75279856, 0.9997686, 0, 0.021510806, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=52315520]
+transform = Transform3D(-0.19936709, -0.13214359, -0.97097415, 0, 0.99086595, -0.13485074, 0.97992486, -0.0268848, -0.19754606, -2.5950441, 10.604471, -0.60924596)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=726235464]
+libraries/ = SubResource("AnimationLibrary_chqc8")
+autoplay = &"landing"
+
+[node name="Rocket" parent="." unique_id=899872179 instance=ExtResource("3_xp3h3")]
+transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 0, 21.230862, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=195104983]
+environment = SubResource("Environment_v82cg")
