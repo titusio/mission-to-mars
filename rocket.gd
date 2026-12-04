@@ -26,6 +26,7 @@ func _ready() -> void:
 		orbit.call_deferred()
 
 
+## Creates an obrbit around the object set in the inspector
 func orbit() -> void:
 	if orbiting == null:
 		push_error("need a body to orbit arround")
@@ -53,6 +54,8 @@ func orbit() -> void:
 		push_error("Curve not set for vector")
 
 
+## Calculates the necessary velocity to orbit around
+## the relative_body
 func create_orbit(relative_body: RigidBody3D) -> Vector3:
 	if relative_body == self:
 		push_error("Cannot create orbit around self")
@@ -78,6 +81,8 @@ func _process(_delta: float) -> void:
 	model.rotate_object_local(Vector3.LEFT, deg_to_rad(90))
 
 
+## Calculates how long and orbit would take
+## given the current velocity
 func get_orbit_duration() -> float:
 	var speed: float = current_velocity.length()
 	if is_zero_approx(speed):
@@ -91,6 +96,7 @@ func get_orbit_duration() -> float:
 	return duration
 
 
+## Runs a physics simulation
 func simulate(
 	velocity: Vector3,
 	current_position: Vector3,
@@ -127,5 +133,6 @@ func simulate(
 	return result
 
 
+## Calculates how many simulation steps a duration would take
 func get_simulation_steps(duration: float) -> int:
 	return ceili(duration / universe.simulation_time_step)
