@@ -10,10 +10,13 @@ class_name Rocket
 
 @onready var model: Node3D = $Model
 
+
 class SimulationResult:
 	var points: PackedVector3Array
 	var targetReached: bool
 	var target_position: Vector3
+	var initial_velocity: Vector3
+
 
 func _ready() -> void:
 	if orbiting != null:
@@ -95,6 +98,7 @@ func simulate(
 	steps: int = 80000,
 ) -> SimulationResult:
 	var positions: PackedVector3Array = []
+	var initial_velocioty: Vector3 = velocity
 
 	var pos: Vector3 = current_position
 	var target_reached: bool = false
@@ -105,7 +109,8 @@ func simulate(
 		pos = pos + velocity * universe.simulation_time_step
 		positions.append(pos)
 
-		if target == null: continue
+		if target == null:
+			continue
 
 		# calculate if we would reach our target with on the current trajectory
 		var dist: float = (pos - target.global_position).length()
@@ -118,6 +123,7 @@ func simulate(
 	result.points = positions
 	result.targetReached = target_reached
 	result.target_position = positions[positions.size() - 1] # last position
+	result.initial_velocity = initial_velocioty
 	return result
 
 
