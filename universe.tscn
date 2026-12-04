@@ -75,7 +75,7 @@ initial_velocity = Vector3(0, 0, 1)
 script = ExtResource("10_sraih")
 bodies = [NodePath("../Earth"), NodePath("../Mars"), NodePath("../Sun")]
 rocket = NodePath("../Rocket")
-necessary_distance = 0.1
+necessary_distance = 2.0
 
 [node name="EarthOrbit" type="Path3D" parent="." unique_id=460245341]
 visible = false
