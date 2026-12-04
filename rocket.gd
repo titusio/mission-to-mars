@@ -3,8 +3,17 @@ class_name Rocket
 
 @export var orbiting: RigidBody3D
 @export var orbitPath: Path3D
+
+@export_subgroup("Target")
+@export var target: RigidBody3D
+@export var target_distance: float
+
 @onready var model: Node3D = $Model
 
+class SimulationResult:
+	var points: PackedVector3Array
+	var targetReached: bool
+	var target_position: Vector3
 
 func _ready() -> void:
 	if orbiting != null:
@@ -29,7 +38,7 @@ func orbit() -> void:
 		global_position,
 		other_bodies,
 		get_simulation_steps(orbit_time),
-	)
+	).points
 
 	var curve: Curve3D = Curve3D.new()
 
@@ -84,14 +93,11 @@ func simulate(
 	current_position: Vector3,
 	bodies: Array[RigidBody3D],
 	steps: int = 80000,
-) -> PackedVector3Array:
+) -> SimulationResult:
 	var positions: PackedVector3Array = []
 
-	var simulation_start = Time.get_ticks_msec()
-
 	var pos: Vector3 = current_position
-
-	print("start simulation")
+	var target_reached: bool = false
 
 	# simulate
 	for i in range(steps):
@@ -99,10 +105,20 @@ func simulate(
 		pos = pos + velocity * universe.simulation_time_step
 		positions.append(pos)
 
-	var simulation_end = Time.get_ticks_msec()
-	print("simulation took ", simulation_end - simulation_start, " milliseconds")
+		if target == null: continue
 
-	return positions
+		# calculate if we would reach our target with on the current trajectory
+		var dist: float = (pos - target.global_position).length()
+		if dist <= target_distance:
+			print("we would reach mars on this way!")
+			target_reached = true
+			break
+
+	var result: SimulationResult = SimulationResult.new()
+	result.points = positions
+	result.targetReached = target_reached
+	result.target_position = positions[positions.size() - 1] # last position
+	return result
 
 
 func get_simulation_steps(duration: float) -> int:

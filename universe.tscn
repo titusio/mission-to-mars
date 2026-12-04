@@ -60,10 +60,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 0, 0)
 [node name="Mars" parent="." unique_id=1891185749 instance=ExtResource("5_e2blk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -228, 0, 0)
 
-[node name="Rocket" parent="." unique_id=1478296101 node_paths=PackedStringArray("orbiting", "orbitPath", "other_bodies") instance=ExtResource("6_d0y5q")]
+[node name="Rocket" parent="." unique_id=1478296101 node_paths=PackedStringArray("orbiting", "orbitPath", "target", "other_bodies") instance=ExtResource("6_d0y5q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168.90862, 0, 0)
 orbiting = NodePath("../Earth")
 orbitPath = NodePath("../EarthOrbit")
+target = NodePath("../Mars")
+target_distance = 40.0
 other_bodies = [NodePath("../Earth")]
 initial_velocity = Vector3(0, 0, 1)
 
