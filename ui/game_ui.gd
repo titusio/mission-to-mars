@@ -4,23 +4,27 @@ signal velocity_set(velocity: float)
 signal mars_launch()
 
 @export_subgroup("UI Nodes")
+@export var trigger_velocity: Button
 @export var mars_launch_button: Button
 @export var velocity_slider: Slider
 @export var velocity_nodes: Array[Control]
 
 
 func _ready() -> void:
-	velocity_slider.value_changed.connect(
-		func(x):
-			velocity_set.emit(x),
-	)
+	trigger_velocity.pressed.connect(on_velocity_tigger)
 
-	mars_launch_button.pressed.connect(
-		func():
-			mars_launch.emit(),
-	)
+	mars_launch_button.pressed.connect(trigger_launch)
 
 	mars_launch_button.visible = false
+
+
+func trigger_launch() -> void:
+	mars_launch.emit()
+	mars_launch_button.visible = false
+
+
+func on_velocity_tigger() -> void:
+	velocity_set.emit(velocity_slider.value)
 
 
 func orbit_created() -> void:

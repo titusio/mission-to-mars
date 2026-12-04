@@ -5,7 +5,7 @@
 [sub_resource type="LabelSettings" id="LabelSettings_sraih"]
 font_size = 24
 
-[node name="UI" type="Control" unique_id=1392649153 node_paths=PackedStringArray("mars_launch_button", "velocity_slider", "velocity_nodes")]
+[node name="UI" type="Control" unique_id=1392649153 node_paths=PackedStringArray("trigger_velocity", "mars_launch_button", "velocity_slider", "velocity_nodes")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,9 +13,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_dcmab")
-mars_launch_button = NodePath("MarginContainer/VBoxContainer/Button")
+trigger_velocity = NodePath("MarginContainer/VBoxContainer/VelocityButton")
+mars_launch_button = NodePath("MarginContainer/VBoxContainer/OrbitButton")
 velocity_slider = NodePath("MarginContainer/VBoxContainer/VelocitySlider")
-velocity_nodes = [NodePath("MarginContainer/VBoxContainer/HSeparator"), NodePath("MarginContainer/VBoxContainer/VelocitySlider")]
+velocity_nodes = [NodePath("MarginContainer/VBoxContainer/HSeparator"), NodePath("MarginContainer/VBoxContainer/VelocitySlider"), NodePath("MarginContainer/VBoxContainer/VelocityButton")]
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1583980757]
 custom_minimum_size = Vector2(200, 400)
@@ -53,7 +54,11 @@ max_value = 28.0
 step = 0.1
 value = 22.0
 
-[node name="Button" type="Button" parent="MarginContainer/VBoxContainer" unique_id=459104126]
+[node name="VelocityButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1944630661]
+layout_mode = 2
+text = "Try Velocity"
+
+[node name="OrbitButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=459104126]
 layout_mode = 2
 disabled = true
 text = "Launch To Mars!"
