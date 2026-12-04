@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bnmpkj8ot57fn"]
 
 [ext_resource type="PackedScene" uid="uid://cj6evq1rk380o" path="res://planets/mars.glb" id="2_1ksib"]
+[ext_resource type="Script" uid="uid://b1x72krxksjv3" path="res://planet.gd" id="2_h336w"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ithks"]
 radius = 1.0445412
@@ -14,4 +15,8 @@ transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 shape = SubResource("SphereShape3D_ithks")
 debug_color = Color(0, 0.5950001, 0.7, 1)
 
-[node name="mars" parent="CollisionShape3D" unique_id=1121147992 instance=ExtResource("2_1ksib")]
+[node name="mars" parent="." unique_id=1121147992 instance=ExtResource("2_1ksib")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+script = ExtResource("2_h336w")
+spin = true
+spin_speed = 6.0

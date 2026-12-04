@@ -17,4 +17,4 @@ debug_color = Color(0, 0.5950001, 0.7, 1)
 [node name="earth" parent="." unique_id=148453300 instance=ExtResource("2_ajxml")]
 script = ExtResource("2_hq0fj")
 spin = true
-spin_speed = 5.0
+spin_speed = 8.0
