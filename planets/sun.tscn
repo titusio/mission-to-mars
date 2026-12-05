@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dh0q05cue4ca1"]
 
 [ext_resource type="PackedScene" uid="uid://in31ijulwpch" path="res://planets/sun_model.tscn" id="2_0wui8"]
+[ext_resource type="Script" uid="uid://b1x72krxksjv3" path="res://planet.gd" id="2_kdv6q"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ithks"]
 radius = 20.116947
@@ -15,3 +16,6 @@ debug_color = Color(0, 0.5950001, 0.7, 1)
 
 [node name="sun" parent="." unique_id=1729768302 instance=ExtResource("2_0wui8")]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+script = ExtResource("2_kdv6q")
+spin = true
+spin_speed = 4.0
