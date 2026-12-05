@@ -64,6 +64,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -228, 0, 0)
 script = ExtResource("6_r5888")
 rocket = NodePath("../Rocket")
+distance = 5.0
 end_scene = ExtResource("7_3ukee")
 
 [node name="Rocket" parent="." unique_id=1478296101 node_paths=PackedStringArray("orbiting", "orbitPath", "target", "other_bodies") instance=ExtResource("6_d0y5q")]
@@ -116,6 +117,7 @@ script = ExtResource("11_asrgw")
 rocket = NodePath("../Rocket")
 mars = NodePath("../Mars")
 orbit_template = NodePath("../OrbitTemplate")
+success_color = Color(0, 1, 0, 1)
 
 [node name="MainCamera" type="Camera3D" parent="." unique_id=1459234290 node_paths=PackedStringArray("travel_camera", "mars_camera")]
 physics_interpolation_mode = 2

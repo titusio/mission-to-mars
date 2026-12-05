@@ -9,12 +9,16 @@ signal mars_landing_found(result: Rocket.SimulationResult)
 @export var distance: float = 10
 @export var mars: RigidBody3D
 @export var orbit_template: Orbit
+@export var success_color: Color
 
 var _result: Rocket.SimulationResult
 var _result_scale: float
 var _checking: bool
 
 var _thread: Thread = Thread.new()
+
+## Whether or not we found a valid orbit
+var _success = false
 
 
 func on_orbit_detected(simulation_result: Rocket.SimulationResult) -> void:
@@ -66,6 +70,7 @@ func _get_curve(velocity_scale: float, rocket_position: Vector3) -> Curve3D:
 	if result.targetReached:
 		print("could land here")
 		_result_scale = velocity_scale
+		_success = true
 		mars_landing_found.emit.call_deferred(result)
 
 	return curve
@@ -76,6 +81,8 @@ func _setup_orbit(curve: Curve3D) -> void:
 	clone.curve = curve
 	clone.enabled = true
 	add_sibling(clone)
+	if _success:
+		clone.set_color(success_color)
 
 
 func land() -> void:
