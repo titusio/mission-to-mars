@@ -5,9 +5,11 @@ signal mars_orbit_found(result: Rocket.SimulationResult)
 @export var simulation_bodies: Array[RigidBody3D]
 @export var rocket: Rocket
 @export var orbit_template: Orbit
+@export var success_color: Color
 
 var _thread: Thread = Thread.new()
 
+var _success: bool = false
 
 func _exit_tree() -> void:
 	_thread.wait_to_finish()
@@ -32,6 +34,7 @@ func _setup_orbit(curve: Curve3D) -> void:
 	var clone: Orbit = orbit_template.duplicate()
 	clone.curve = curve
 	clone.enabled = true
+	if _success: clone.set_color(success_color)
 	add_sibling(clone)
 
 
@@ -49,6 +52,7 @@ func _get_curve(starting_position: Vector3, velocity: float) -> Curve3D:
 		curve.add_point(p)
 
 	if result.targetReached:
+		_success = true
 		mars_orbit_found.emit.call_deferred(result)
 
 	return curve

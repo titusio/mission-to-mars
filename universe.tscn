@@ -109,6 +109,7 @@ script = ExtResource("8_ncg7h")
 simulation_bodies = [NodePath("../Mars"), NodePath("../Earth"), NodePath("../Sun")]
 rocket = NodePath("../Rocket")
 orbit_template = NodePath("../OrbitTemplate")
+success_color = Color(0, 0.8039216, 0, 1)
 
 [node name="MarsLanding" type="Node3D" parent="." unique_id=1867098251 node_paths=PackedStringArray("rocket", "mars", "orbit_template")]
 script = ExtResource("11_asrgw")
