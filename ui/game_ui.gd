@@ -64,6 +64,7 @@ func on_mars_reached() -> void:
 
 ## Called when the landing phase found a velocity
 func on_landing_velocity_found() -> void:
+	print("ui: found lancing v")
 	_set_landing_nodes(false)
 	land_button.visible = true
 
@@ -74,5 +75,6 @@ func _set_velocity_nodes(v: bool) -> void:
 
 
 func _set_landing_nodes(v: bool) -> void:
+	print("Set landing nodes: ", v)
 	for n: Control in landing_nodes:
 			n.visible = v

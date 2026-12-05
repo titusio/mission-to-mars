@@ -29,6 +29,7 @@ func _process(_delta: float) -> void:
 	if dist < distance:
 		rocket.simulation_enabled = false
 		mars_area_reached.emit()
+		_checking = false
 
 
 func _exit_tree() -> void:
