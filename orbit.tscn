@@ -7,8 +7,8 @@ _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.001, 0.5), 2.5738142, 2.573814
 point_count = 3
 
 [sub_resource type="Gradient" id="Gradient_u640v"]
-offsets = PackedFloat32Array(0, 0.61610484, 1)
-colors = PackedColorArray(0.84, 0.33600003, 0, 1, 0.76783913, 0.3899397, 0.0068834675, 1, 1, 0, 0, 1)
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.84, 0.25242713, 0.26809597, 1)
 
 [node name="OrbitTemplate" type="Path3D" unique_id=1735043076]
 script = ExtResource("1_ihurt")

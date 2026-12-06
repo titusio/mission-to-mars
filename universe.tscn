@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cxnfbcq7fxovo" path="res://space_spheremaps/plain_starfield_1.png" id="2_onkyh"]
 [ext_resource type="PackedScene" uid="uid://dh0q05cue4ca1" path="res://planets/sun.tscn" id="3_ol24e"]
 [ext_resource type="PackedScene" uid="uid://bx6qh46nkwsf1" path="res://planets/earth.tscn" id="4_tcg2k"]
+[ext_resource type="Script" uid="uid://dgttr0hiqw5kc" path="res://planet_orbit.gd" id="5_3ukee"]
 [ext_resource type="PackedScene" uid="uid://bnmpkj8ot57fn" path="res://planets/mars.tscn" id="5_e2blk"]
 [ext_resource type="PackedScene" uid="uid://b6cv0n26th24n" path="res://rocket/rocket.tscn" id="6_d0y5q"]
 [ext_resource type="Script" uid="uid://djqmdti7yh7u0" path="res://planets/end_scene.gd" id="6_r5888"]
@@ -24,6 +25,14 @@ sky_material = SubResource("PanoramaSkyMaterial_ol24e")
 [sub_resource type="Environment" id="Environment_tcg2k"]
 background_mode = 2
 sky = SubResource("Sky_2cpxq")
+
+[sub_resource type="Gradient" id="Gradient_3ukee"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.36954382, 0.75807923, 0.84, 1)
+
+[sub_resource type="Gradient" id="Gradient_bxqu7"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.84, 0.4161055, 0.19519472, 1)
 
 [sub_resource type="Curve3D" id="Curve3D_wp8oq"]
 
@@ -60,12 +69,48 @@ omni_attenuation = 0.0
 [node name="Earth" parent="." unique_id=266769981 instance=ExtResource("4_tcg2k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 0, 0)
 
+[node name="EarthOrbit" parent="Earth" unique_id=1735043076 instance=ExtResource("9_u640v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150, 0, 0)
+speed = 50.0
+
+[node name="PathFollow3D" parent="Earth/EarthOrbit" index="0" unique_id=1765352070]
+loop = true
+
+[node name="Trail3D" parent="Earth/EarthOrbit/PathFollow3D/Node3D" parent_id_path=PackedInt32Array(1735043076, 884759090) index="0" unique_id=1778197699]
+custom_aabb = AABB(-1, -1, -1, 2, 2, 2)
+lifetime = 20.0
+width = 1.0
+color_gradient = SubResource("Gradient_3ukee")
+
+[node name="Orbit" type="Node3D" parent="Earth" unique_id=1973806653 node_paths=PackedStringArray("sun", "orbit")]
+script = ExtResource("5_3ukee")
+sun = NodePath("../../Sun")
+orbit = NodePath("../EarthOrbit")
+
 [node name="Mars" parent="." unique_id=1891185749 node_paths=PackedStringArray("rocket") instance=ExtResource("5_e2blk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -228, 0, 0)
 script = ExtResource("6_r5888")
 rocket = NodePath("../Rocket")
 distance = 5.0
 end_scene = ExtResource("7_3ukee")
+
+[node name="MarsOrbit" parent="Mars" unique_id=470772596 instance=ExtResource("9_u640v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 228, 0, 0)
+speed = 50.0
+
+[node name="PathFollow3D" parent="Mars/MarsOrbit" index="0" unique_id=1765352070]
+loop = true
+
+[node name="Trail3D" parent="Mars/MarsOrbit/PathFollow3D/Node3D" parent_id_path=PackedInt32Array(470772596, 884759090) index="0" unique_id=1778197699]
+custom_aabb = AABB(-1, -1, -1, 2, 2, 2)
+lifetime = 30.0
+width = 1.0
+color_gradient = SubResource("Gradient_bxqu7")
+
+[node name="Orbit2" type="Node3D" parent="Mars" unique_id=1535447619 node_paths=PackedStringArray("sun", "orbit")]
+script = ExtResource("5_3ukee")
+sun = NodePath("../../Sun")
+orbit = NodePath("../MarsOrbit")
 
 [node name="Rocket" parent="." unique_id=1478296101 node_paths=PackedStringArray("orbiting", "orbitPath", "target", "other_bodies") instance=ExtResource("6_d0y5q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168.90862, 0, 0)
@@ -102,7 +147,7 @@ tiling_mode = 0
 
 [node name="Control" parent="." unique_id=1392649153 instance=ExtResource("7_u640v")]
 
-[node name="OrbitTemplate" parent="." unique_id=1735043076 instance=ExtResource("9_u640v")]
+[node name="OrbitTemplate" parent="." unique_id=732601767 instance=ExtResource("9_u640v")]
 
 [node name="OrbitSimulation" type="Node3D" parent="." unique_id=1866041150 node_paths=PackedStringArray("simulation_bodies", "rocket", "orbit_template")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168.909, 0, 0)
@@ -146,3 +191,6 @@ transform = Transform3D(0.7546633, -0.3640833, 0.5458266, 0, 0.8319102, 0.554910
 [connection signal="mars_area_reached" from="MarsLanding" to="Control" method="on_mars_reached"]
 [connection signal="mars_area_reached" from="MarsLanding" to="MainCamera" method="on_near_mars"]
 [connection signal="mars_landing_found" from="MarsLanding" to="Control" method="on_landing_velocity_found" unbinds=1]
+
+[editable path="Earth/EarthOrbit"]
+[editable path="Mars/MarsOrbit"]
