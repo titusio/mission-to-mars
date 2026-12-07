@@ -19,6 +19,8 @@ signal land()
 @export var velocity_nodes: Array[Control]
 @export var landing_nodes: Array[Control]
 @export var land_button: Button
+@export var bubble: Control
+@export var astronaut: Control
 
 func _ready() -> void:
 	land_button.visible = false
@@ -30,18 +32,27 @@ func _ready() -> void:
 	mars_launch_button.visible = false
 	_set_velocity_nodes(false)
 	_set_landing_nodes(false)
-	look_at_mars.pressed.connect(_start_velocity_part)
+	look_at_mars.pressed.connect(enter_velocity_phase)
+	_refresh_bubble()
 
 
-func _start_velocity_part() -> void:
+func enter_velocity_phase() -> void:
+	if !look_at_mars.visible:
+		return # already in the velocity phase
 	start_velocity_part.emit()
 	_set_velocity_nodes(true)
 	look_at_mars.visible = false
+	_refresh_bubble()
+
+
+func set_input_locked(locked: bool) -> void:
+	visible = !locked
 
 
 func trigger_launch() -> void:
 	mars_launch.emit()
 	mars_launch_button.visible = false
+	_refresh_bubble()
 
 
 func on_velocity_tigger() -> void:
@@ -56,10 +67,12 @@ func orbit_created() -> void:
 	mars_launch_button.visible = true
 	mars_launch_button.disabled = false
 	_set_velocity_nodes(false)
+	_refresh_bubble()
 
 
 func on_mars_reached() -> void:
 	_set_landing_nodes(true)
+	_refresh_bubble()
 
 
 ## Called when the landing phase found a velocity
@@ -67,6 +80,7 @@ func on_landing_velocity_found() -> void:
 	print("ui: found lancing v")
 	_set_landing_nodes(false)
 	land_button.visible = true
+	_refresh_bubble()
 
 
 func _set_velocity_nodes(v: bool) -> void:
@@ -78,3 +92,13 @@ func _set_landing_nodes(v: bool) -> void:
 	print("Set landing nodes: ", v)
 	for n: Control in landing_nodes:
 			n.visible = v
+
+
+func _refresh_bubble() -> void:
+	var has_content: bool = false
+	for node: Node in bubble.find_children("*", "Control", true, false):
+		if (node is BaseButton or node is Range) and (node as Control).visible:
+			has_content = true
+			break
+	bubble.visible = has_content
+	astronaut.visible = has_content
