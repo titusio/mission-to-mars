@@ -1,5 +1,7 @@
 extends Node3D
 
+signal rocket_launched()
+
 @export var bodies: Array[RigidBody3D]
 @export var rocket: Rocket
 @export var necessary_distance: float = 1.0
@@ -41,3 +43,4 @@ func _launch_rocket() -> void:
 	rocket.other_bodies = bodies
 	rocket.global_position = self.global_position
 	rocket.current_velocity = rocket.initial_velocity.normalized() * _result.initial_velocity
+	rocket_launched.emit()

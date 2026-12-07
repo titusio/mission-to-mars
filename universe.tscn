@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://cuhoynp4ptvgb" path="res://mars_travel.gd" id="10_sraih"]
 [ext_resource type="Script" uid="uid://dxyxetaalrrk0" path="res://mars_landing.gd" id="11_asrgw"]
 [ext_resource type="Script" uid="uid://cawky77i6f4tb" path="res://camera_controller.gd" id="12_2cpxq"]
+[ext_resource type="PackedScene" path="res://ui/tutorial/tutorial.tscn" id="13_tutor"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ol24e"]
 panorama = ExtResource("2_onkyh")
@@ -147,6 +148,8 @@ tiling_mode = 0
 
 [node name="Control" parent="." unique_id=1392649153 instance=ExtResource("7_u640v")]
 
+[node name="Tutorial" parent="." instance=ExtResource("13_tutor")]
+
 [node name="OrbitTemplate" parent="." unique_id=732601767 instance=ExtResource("9_u640v")]
 
 [node name="OrbitSimulation" type="Node3D" parent="." unique_id=1866041150 node_paths=PackedStringArray("simulation_bodies", "rocket", "orbit_template")]
@@ -166,7 +169,7 @@ success_color = Color(0, 1, 0, 1)
 
 [node name="MainCamera" type="Camera3D" parent="." unique_id=1459234290 node_paths=PackedStringArray("travel_camera", "mars_camera")]
 physics_interpolation_mode = 2
-transform = Transform3D(0.6915652, 0.36610755, -0.62265784, 0, 0.86203206, 0.50685376, 0.722314, -0.35052243, 0.5961514, 124.66521, 20.757383, 24.239794)
+transform = Transform3D(0.989613, 0.07323379, -0.12370547, 0, 0.8605147, 0.5094257, 0.14375755, -0.5041343, 0.85157645, 98.17177, 41.772907, 47.8838)
 current = true
 script = ExtResource("12_2cpxq")
 travel_camera = NodePath("../TravelView")
@@ -194,3 +197,7 @@ transform = Transform3D(0.7546633, -0.3640833, 0.5458266, 0, 0.8319102, 0.554910
 
 [editable path="Earth/EarthOrbit"]
 [editable path="Mars/MarsOrbit"]
+[connection signal="rocket_launched" from="MarsTravel" to="Tutorial" method="on_rocket_launched"]
+[connection signal="tutorial_visibility_changed" from="Tutorial" to="Control" method="set_input_locked"]
+[connection signal="try_out_requested" from="Tutorial" to="Control" method="enter_velocity_phase"]
+[connection signal="mars_area_reached" from="MarsLanding" to="Tutorial" method="on_mars_area_reached"]

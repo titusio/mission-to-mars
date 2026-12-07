@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://b1x72krxksjv3" path="res://planet.gd" id="2_xp3h3"]
 [ext_resource type="PackedScene" uid="uid://bi2xmmy3i3ush" path="res://rocket/Rocket.gltf" id="3_xp3h3"]
 [ext_resource type="Texture2D" uid="uid://cxnfbcq7fxovo" path="res://space_spheremaps/plain_starfield_1.png" id="4_y1mu1"]
+[ext_resource type="PackedScene" path="res://ui/tutorial/ending.tscn" id="5_ending"]
 
 [sub_resource type="Animation" id="Animation_xp3h3"]
 length = 0.001
@@ -303,3 +304,7 @@ hue_variation_max = 1.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=195104983]
 environment = SubResource("Environment_v82cg")
+
+[node name="Ending" parent="." instance=ExtResource("5_ending")]
+
+[connection signal="animation_finished" from="AnimationPlayer" to="Ending" method="on_animation_finished"]

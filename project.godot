@@ -13,11 +13,18 @@ config_version=5
 config/name="MissionToMars"
 run/main_scene="uid://dplmi45yknfuv"
 config/features=PackedStringArray("4.8")
-config/icon="res://icon.svg"
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/use_filter=false
+boot_splash/image="uid://cv3tw15fgxk1i"
+config/icon="res://ui/logo/icon.png"
 
 [editor_plugins]
 
 enabled=PackedStringArray()
+
+[gui]
+
+theme/custom_font="res://ui/fonts/PixelifySans.ttf"
 
 [physics]
 

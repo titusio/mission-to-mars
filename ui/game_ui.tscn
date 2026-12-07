@@ -1,11 +1,28 @@
 [gd_scene format=3 uid="uid://bhvuapa0r6aqx"]
 
 [ext_resource type="Script" uid="uid://c3hv23r18vm8y" path="res://ui/game_ui.gd" id="1_dcmab"]
+[ext_resource type="Texture2D" path="res://ui/tutorial/sprites/ui_bubble_mirrored.png" id="2_bubble"]
+[ext_resource type="Texture2D" path="res://ui/tutorial/sprites/pixil-frame-01.png" id="3_astro"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_sraih"]
 font_size = 24
+font_color = Color(0.13, 0.14, 0.18, 1)
 
-[node name="UI" type="Control" unique_id=1392649153 node_paths=PackedStringArray("look_at_mars", "trigger_velocity", "mars_launch_button", "velocity_slider", "landing_slider", "landing_trigger", "velocity_nodes", "landing_nodes", "land_button")]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bubble"]
+content_margin_left = 22.0
+content_margin_top = 20.0
+content_margin_right = 34.0
+content_margin_bottom = 38.0
+texture = ExtResource("2_bubble")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 56.0
+texture_margin_bottom = 28.0
+
+[sub_resource type="Theme" id="Theme_bubble"]
+Label/colors/font_color = Color(0.13, 0.14, 0.18, 1)
+
+[node name="UI" type="Control" unique_id=1392649153 node_paths=PackedStringArray("look_at_mars", "trigger_velocity", "mars_launch_button", "velocity_slider", "landing_slider", "landing_trigger", "velocity_nodes", "landing_nodes", "land_button", "bubble", "astronaut")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,70 +30,95 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_dcmab")
-look_at_mars = NodePath("MarginContainer/VBoxContainer/LookAtMars")
-trigger_velocity = NodePath("MarginContainer/VBoxContainer/VelocityButton")
-mars_launch_button = NodePath("MarginContainer/VBoxContainer/OrbitButton")
-velocity_slider = NodePath("MarginContainer/VBoxContainer/VelocitySlider")
-landing_slider = NodePath("MarginContainer/VBoxContainer/LandingSlider2")
-landing_trigger = NodePath("MarginContainer/VBoxContainer/LandingButton2")
-velocity_nodes = [NodePath("MarginContainer/VBoxContainer/HSeparator"), NodePath("MarginContainer/VBoxContainer/VelocityHeading"), NodePath("MarginContainer/VBoxContainer/VelocityButton"), NodePath("MarginContainer/VBoxContainer/HSeparator"), NodePath("MarginContainer/VBoxContainer/VelocitySlider")]
-landing_nodes = [NodePath("MarginContainer/VBoxContainer/LandingHeading2"), NodePath("MarginContainer/VBoxContainer/LandingSlider2"), NodePath("MarginContainer/VBoxContainer/LandingButton2")]
-land_button = NodePath("MarginContainer/VBoxContainer/LandButton")
+look_at_mars = NodePath("Bubble/VBoxContainer/LookAtMars")
+trigger_velocity = NodePath("Bubble/VBoxContainer/VelocityButton")
+mars_launch_button = NodePath("Bubble/VBoxContainer/OrbitButton")
+velocity_slider = NodePath("Bubble/VBoxContainer/VelocitySlider")
+landing_slider = NodePath("Bubble/VBoxContainer/LandingSlider2")
+landing_trigger = NodePath("Bubble/VBoxContainer/LandingButton2")
+velocity_nodes = [NodePath("Bubble/VBoxContainer/HSeparator"), NodePath("Bubble/VBoxContainer/VelocityHeading"), NodePath("Bubble/VBoxContainer/VelocityButton"), NodePath("Bubble/VBoxContainer/HSeparator"), NodePath("Bubble/VBoxContainer/VelocitySlider")]
+landing_nodes = [NodePath("Bubble/VBoxContainer/LandingHeading2"), NodePath("Bubble/VBoxContainer/LandingSlider2"), NodePath("Bubble/VBoxContainer/LandingButton2")]
+land_button = NodePath("Bubble/VBoxContainer/LandButton")
+bubble = NodePath("Bubble")
+astronaut = NodePath("Astronaut")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1583980757]
-custom_minimum_size = Vector2(300, 400)
+[node name="Astronaut" type="TextureRect" parent="."]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -40.0
-offset_top = -20.0
-offset_bottom = 20.0
+offset_left = -204.0
+offset_top = -40.0
+offset_right = -24.0
+offset_bottom = 140.0
 grow_horizontal = 0
 grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_astro")
+expand_mode = 1
+stretch_mode = 5
+flip_h = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=558089429]
+[node name="Bubble" type="PanelContainer" parent="." unique_id=1583980757]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -430.0
+offset_top = -36.0
+offset_right = -150.0
+offset_bottom = -6.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = SubResource("Theme_bubble")
+theme_override_styles/panel = SubResource("StyleBoxTexture_bubble")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Bubble" unique_id=558089429]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=653975928]
+[node name="Label" type="Label" parent="Bubble/VBoxContainer" unique_id=653975928]
 layout_mode = 2
 text = "Mission To Mars"
 label_settings = SubResource("LabelSettings_sraih")
 
-[node name="LookAtMars" type="Button" parent="MarginContainer/VBoxContainer" unique_id=567164792]
+[node name="LookAtMars" type="Button" parent="Bubble/VBoxContainer" unique_id=567164792]
 layout_mode = 2
 text = "Look at Mars"
 
-[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=823945967]
+[node name="HSeparator" type="HSeparator" parent="Bubble/VBoxContainer" unique_id=823945967]
 layout_mode = 2
 
-[node name="VelocityHeading" type="Label" parent="MarginContainer/VBoxContainer" unique_id=529010204]
+[node name="VelocityHeading" type="Label" parent="Bubble/VBoxContainer" unique_id=529010204]
 layout_mode = 2
 text = "Control Rocket Velocity"
 
-[node name="VelocitySlider" type="HSlider" parent="MarginContainer/VBoxContainer" unique_id=1358630042]
+[node name="VelocitySlider" type="HSlider" parent="Bubble/VBoxContainer" unique_id=1358630042]
 layout_mode = 2
 min_value = 20.0
 max_value = 30.0
 step = 0.1
 value = 25.0
 
-[node name="VelocityButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1944630661]
+[node name="VelocityButton" type="Button" parent="Bubble/VBoxContainer" unique_id=1944630661]
 layout_mode = 2
 text = "Try Velocity"
 
-[node name="OrbitButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=459104126]
+[node name="OrbitButton" type="Button" parent="Bubble/VBoxContainer" unique_id=459104126]
 layout_mode = 2
 disabled = true
 text = "Launch To Mars!"
 
-[node name="LandingHeading2" type="Label" parent="MarginContainer/VBoxContainer" unique_id=808378356]
+[node name="LandingHeading2" type="Label" parent="Bubble/VBoxContainer" unique_id=808378356]
 layout_mode = 2
 text = "Control Rocket Velocity"
 
-[node name="LandingSlider2" type="HSlider" parent="MarginContainer/VBoxContainer" unique_id=615362280]
+[node name="LandingSlider2" type="HSlider" parent="Bubble/VBoxContainer" unique_id=615362280]
 layout_mode = 2
 min_value = 0.1
 max_value = 2.0
@@ -84,10 +126,10 @@ step = 0.1
 value = 1.0
 ticks_position = 3
 
-[node name="LandingButton2" type="Button" parent="MarginContainer/VBoxContainer" unique_id=2067232681]
+[node name="LandingButton2" type="Button" parent="Bubble/VBoxContainer" unique_id=2067232681]
 layout_mode = 2
 text = "Try Landing"
 
-[node name="LandButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1094931405]
+[node name="LandButton" type="Button" parent="Bubble/VBoxContainer" unique_id=1094931405]
 layout_mode = 2
 text = "Land!"

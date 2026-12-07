@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/tutorial/tutorial.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://ui/tutorial/sprites/speech11.png" id="2_s01"]
+[ext_resource type="Texture2D" path="res://ui/tutorial/sprites/speech2.png" id="2_s02"]
+[ext_resource type="Texture2D" path="res://ui/tutorial/sprites/speech3.png" id="2_s03"]
+[ext_resource type="Texture2D" path="res://ui/tutorial/sprites/rundspeech4.png" id="2_s04"]
+[ext_resource type="Texture2D" path="res://ui/tutorial/sprites/rundspeech5.png" id="2_s05"]
+[ext_resource type="Texture2D" path="res://ui/tutorial/sprites/eckigspeech6.png" id="2_s06"]
+[ext_resource type="Texture2D" path="res://ui/tutorial/sprites/redoSeason1_Slide8.png" id="2_s07"]
+[ext_resource type="Texture2D" path="res://ui/tutorial/sprites/redoSeason1Slide7.png" id="2_s08"]
+[ext_resource type="Texture2D" path="res://ui/tutorial/sprites/rundspeech9_endfirstseason.png" id="2_s09"]
+[ext_resource type="Texture2D" path="res://ui/tutorial/sprites/Season2_2.png" id="3_f01"]
+[ext_resource type="Texture2D" path="res://ui/tutorial/sprites/Season2_Slide3.png" id="3_f02"]
+[ext_resource type="Texture2D" path="res://ui/tutorial/sprites/Season2_3.png" id="3_f03"]
+[ext_resource type="Texture2D" path="res://ui/tutorial/sprites/Season2_4.png" id="3_f04"]
+[ext_resource type="Texture2D" path="res://ui/tutorial/sprites/Season2_5.png" id="3_f05"]
+[ext_resource type="Texture2D" path="res://ui/tutorial/sprites/Season2_6.png" id="3_f06"]
+[ext_resource type="Texture2D" path="res://ui/tutorial/sprites/Season2_7.png" id="3_f07"]
+[ext_resource type="Texture2D" path="res://ui/tutorial/sprites/Season2_8.png" id="3_f08"]
+[ext_resource type="Texture2D" path="res://ui/tutorial/sprites/preMars_talj.png" id="5_l01"]
+[ext_resource type="Texture2D" path="res://ui/tutorial/sprites/pixil-frame-01.png" id="4_astro"]
+
+[node name="Tutorial" type="CanvasLayer" node_paths=PackedStringArray("bubble", "astronaut", "back_button", "next_button", "page_label")]
+layer = 10
+script = ExtResource("1_script")
+intro_pages = Array[Texture2D]([ExtResource("2_s01"), ExtResource("2_s02"), ExtResource("2_s03"), ExtResource("2_s04"), ExtResource("2_s05"), ExtResource("2_s06"), ExtResource("2_s07"), ExtResource("2_s08"), ExtResource("2_s09")])
+formula_pages = Array[Texture2D]([ExtResource("3_f01"), ExtResource("3_f02"), ExtResource("3_f03"), ExtResource("3_f04"), ExtResource("3_f05"), ExtResource("3_f06"), ExtResource("3_f07"), ExtResource("3_f08")])
+formulas_enabled = true
+landing_pages = Array[Texture2D]([ExtResource("5_l01")])
+bubble = NodePath("Root/Bubble")
+astronaut = NodePath("Root/Astronaut")
+back_button = NodePath("Root/Controls/BackButton")
+next_button = NodePath("Root/Controls/NextButton")
+page_label = NodePath("Root/Controls/PageLabel")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.2)
+
+[node name="Astronaut" type="TextureRect" parent="Root"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -204.0
+offset_right = 204.0
+offset_bottom = -24.0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("4_astro")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Bubble" type="TextureRect" parent="Root"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 110.0
+offset_top = -440.0
+offset_right = 630.0
+offset_bottom = -160.0
+grow_vertical = 0
+texture = ExtResource("2_s01")
+expand_mode = 1
+
+[node name="Controls" type="HBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -64.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+alignment = 2
+
+[node name="PageLabel" type="Label" parent="Root/Controls"]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Slide 1/9"
+vertical_alignment = 1
+
+[node name="BackButton" type="Button" parent="Root/Controls"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+text = "<"
+
+[node name="NextButton" type="Button" parent="Root/Controls"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+text = ">"
