@@ -20,6 +20,10 @@
 [ext_resource type="Texture2D" uid="uid://dflb7iyrntef" path="res://ui/tutorial/sprites/Season2_8.png" id="3_f08"]
 [ext_resource type="Texture2D" uid="uid://cobxk65mk7dq7" path="res://ui/tutorial/sprites/pixil-frame-01.png" id="4_astro"]
 [ext_resource type="Texture2D" uid="uid://cmb5wqp46c86h" path="res://ui/tutorial/sprites/preMars_talj.png" id="5_l01"]
+[ext_resource type="FontFile" uid="uid://b06n6xynwxye1" path="res://ui/fonts/PixelifySans.ttf" id="20_6cimi"]
+
+[sub_resource type="Theme" id="Theme_otvs0"]
+default_font = ExtResource("20_6cimi")
 
 [node name="Tutorial" type="CanvasLayer" unique_id=859171653 node_paths=PackedStringArray("bubble", "astronaut", "back_button", "next_button", "page_label")]
 layer = 10
@@ -43,6 +47,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme = SubResource("Theme_otvs0")
 
 [node name="Dim" type="ColorRect" parent="Root" unique_id=92452512]
 layout_mode = 1
@@ -55,6 +60,7 @@ color = Color(0, 0, 0, 0.2)
 
 [node name="Astronaut" type="TextureRect" parent="Root" unique_id=1322119160]
 texture_filter = 1
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -67,7 +73,7 @@ grow_vertical = 0
 mouse_filter = 2
 texture = ExtResource("4_astro")
 expand_mode = 1
-stretch_mode = 5
+stretch_mode = 4
 
 [node name="Bubble" type="TextureRect" parent="Root" unique_id=262953925]
 texture_filter = 1
@@ -82,6 +88,7 @@ offset_bottom = -160.0
 grow_vertical = 0
 texture = ExtResource("2_s01")
 expand_mode = 1
+stretch_mode = 4
 
 [node name="Controls" type="HBoxContainer" parent="Root" unique_id=1645150229]
 layout_mode = 1
